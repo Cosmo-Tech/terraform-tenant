@@ -102,6 +102,16 @@ variable "cosmotech_business_webapp_chart_name" { default = "cosmotech-business-
 variable "cosmotech_business_webapp_chart_tag" { default = "0.4.0" }
 variable "cosmotech_business_webapp_image_name_server" { default = "cosmotech-business-webapp-server" }
 variable "cosmotech_business_webapp_image_tag_server" { default = "v7.6.2-vanilla" }
+variable "cosmotech_business_webapp_asset_image_name_server" {
+  description = "Business Webapp server image name for asset tenants. Set to null to use the standard image name."
+  type        = string
+  default     = "cosmotech-asset-data-layer-webapp"
+}
+variable "cosmotech_business_webapp_asset_image_tag_server" {
+  description = "Business Webapp server image tag for asset tenants. Set to null to use the standard image tag."
+  type        = string
+  default     = "v1.0.0-rc1"
+}
 variable "cosmotech_business_webapp_image_name_functions" { default = "cosmotech-business-webapp-functions" }
 variable "cosmotech_business_webapp_image_tag_functions" { default = "v7.6.2-vanilla" }
 variable "powerbi_app_deploy" { default = false } ## Azure only

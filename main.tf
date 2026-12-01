@@ -555,8 +555,8 @@ module "chart_cosmotech_business_webapp" {
   chart_name       = var.cosmotech_business_webapp_chart_name
   chart_tag        = var.cosmotech_business_webapp_chart_tag
 
-  image_name_server    = "${var.image_prefix_product}${var.cosmotech_business_webapp_image_name_server}"
-  image_tag_server     = var.cosmotech_business_webapp_image_tag_server
+  image_name_server    = "${var.image_prefix_product}${local.business_webapp_server_image_name}"
+  image_tag_server     = local.business_webapp_server_image_tag
   image_name_functions = "${var.image_prefix_product}${var.cosmotech_business_webapp_image_name_functions}"
   image_tag_functions  = var.cosmotech_business_webapp_image_tag_functions
 

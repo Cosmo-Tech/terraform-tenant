@@ -58,4 +58,15 @@ locals {
 
   business_webapp_name                     = "webapp-${var.cosmotech_business_webapp_name}"
   business_webapp_asset_data_layer_enabled = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
+
+  business_webapp_server_image_name = (
+    var.tenant_type == "asset" && var.cosmotech_business_webapp_asset_image_name_server != null
+    ? var.cosmotech_business_webapp_asset_image_name_server
+    : var.cosmotech_business_webapp_image_name_server
+  )
+  business_webapp_server_image_tag = (
+    var.tenant_type == "asset" && var.cosmotech_business_webapp_asset_image_tag_server != null
+    ? var.cosmotech_business_webapp_asset_image_tag_server
+    : var.cosmotech_business_webapp_image_tag_server
+  )
 }
