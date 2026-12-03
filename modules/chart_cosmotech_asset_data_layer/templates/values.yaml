@@ -66,11 +66,11 @@ tolerations:
 
 resources:
   limits:
+    cpu: 3
+    memory: 6Gi
+  requests:
     cpu: 2
     memory: 4Gi
-  requests:
-    cpu: 1
-    memory: 1Gi
 
 nodeSelector:
   cosmotech.com/tier: services
