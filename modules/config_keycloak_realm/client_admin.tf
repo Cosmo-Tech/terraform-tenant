@@ -15,6 +15,12 @@ resource "keycloak_openid_client" "cosmotech_admin" {
   ]
 }
 
+# Client scope since Keycloak 26.8.2: required to call the Admin REST API
+data "keycloak_openid_client_scope" "kc_admin_api" {
+  realm_id = keycloak_realm.realm.id
+  name     = "kc-admin-api"
+}
+
 data "keycloak_openid_client" "realm_management" {
   realm_id  = keycloak_realm.realm.id
   client_id = "realm-management"
@@ -36,6 +42,21 @@ data "keycloak_role" "realm_management_manage_users" {
   realm_id  = keycloak_realm.realm.id
   client_id = data.keycloak_openid_client.realm_management.id
   name      = "manage-users"
+}
+
+resource "keycloak_openid_client_default_scopes" "cosmotech_admin_default_scopes" {
+  realm_id  = keycloak_realm.realm.id
+  client_id = keycloak_openid_client.cosmotech_admin.id
+
+  default_scopes = [
+    "acr",
+    "basic",
+    "profile",
+    "email",
+    "roles",
+    "web-origins",
+    data.keycloak_openid_client_scope.kc_admin_api.name,
+  ]
 }
 
 resource "keycloak_openid_client_service_account_role" "cosmotech_admin_view_users" {

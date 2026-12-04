@@ -3,7 +3,7 @@
 
 # PostgreSQL (internal = CloudNative-PG, "cnpg")
 variable "postgresql_image_name" { default = "postgres-cloudnative-pg-fips" } ## Note: not only used in postgresql module, but also in others modules to ensure psql is the same everywhere
-variable "postgresql_image_tag" { default = "18.4" }                          ## Note: not only used in postgresql module, but also in others modules to ensure psql is the same everywhere
+variable "postgresql_image_tag" { default = "18.6" }                          ## Note: not only used in postgresql module, but also in others modules to ensure psql is the same everywhere
 variable "postgresql_storage_size" { default = 8 }
 
 
