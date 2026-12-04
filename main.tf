@@ -7,7 +7,7 @@ locals {
   persistences = {
     postgresql = {
       module     = "postgresql_cnpg_cluster"
-      size       = var.postgresql_storage_size
+      size       = var.tenant_type == "asset" ? var.postgresql_storage_size_asset : var.postgresql_storage_size
       main_name  = "${var.cluster_name}-${local.tenant_namespace}-postgresql"
       pvc_name   = "${local.tenant_namespace}-postgresql-1"
       create_pvc = false

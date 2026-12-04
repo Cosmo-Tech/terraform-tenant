@@ -5,6 +5,7 @@
 variable "postgresql_image_name" { default = "postgres-cloudnative-pg-fips" } ## Note: not only used in postgresql module, but also in others modules to ensure psql is the same everywhere
 variable "postgresql_image_tag" { default = "18.6" }                          ## Note: not only used in postgresql module, but also in others modules to ensure psql is the same everywhere
 variable "postgresql_storage_size" { default = 8 }
+variable "postgresql_storage_size_asset" { default = 32 } # Only for tenant_type = "asset"
 
 
 ## PostgreSQL (external)
