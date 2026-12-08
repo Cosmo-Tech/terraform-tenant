@@ -4,39 +4,39 @@ terraform {
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.38.0"
+      version = "= 2.38.0"
     }
     helm = {
       source  = "hashicorp/helm"
-      version = "~> 3.0.2"
+      version = "= 3.0.2"
     }
     time = {
       source  = "hashicorp/time"
-      version = "~> 0.13.1"
+      version = "= 0.13.1"
     }
     kubectl = {
       source  = "alekc/kubectl"
-      version = "~> 2.4.1"
+      version = "= 2.4.1"
     }
     grafana = {
       source  = "grafana/grafana"
-      version = "~> 4.46.0"
+      version = "= 4.46.0"
     }
     harbor = {
       source  = "goharbor/harbor"
-      version = "~> 3.11.6"
+      version = "= 3.11.6"
     }
     keycloak = {
       source  = "keycloak/keycloak"
-      version = "~> 5.11.0"
+      version = "= 5.11.0"
     }
     postgresql = {
       source  = "cyrilgdn/postgresql"
-      version = "~> 1.27.0"
+      version = "= 1.27.0"
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = "~> 3.8.0"
+      version = "= 3.8.0"
     }
   }
 }
