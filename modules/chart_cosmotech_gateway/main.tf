@@ -16,18 +16,17 @@ locals {
 
   # Cosmo Tech Run API
   # Service address format: "<host>:<port>/<path>"
-  cosmotech_run_api_service_host = try(split("/", var.cosmotech_run_api_service_address)[0], "")
+  cosmotech_run_api_service_host = var.cosmotech_run_api_service_address
   cosmotech_run_api_service_path = try(trimprefix(var.cosmotech_run_api_service_address, local.cosmotech_run_api_service_host), "")
 
   # Cosmo Tech Asset Data Layer
   # Service address format: "<host>:<port>/<path>"
-  cosmotech_asset_data_layer_service_host = try(split("/", var.cosmotech_asset_data_layer_service_address)[0], "")
+  cosmotech_asset_data_layer_service_host = var.cosmotech_asset_data_layer_service_address
   cosmotech_asset_data_layer_service_path = try(trimprefix(var.cosmotech_asset_data_layer_service_address, local.cosmotech_asset_data_layer_service_host), "")
 
   # Cosmo Tech Asset Agentic App
   # Service address format: "<host>:<port>/<path>"
   cosmotech_asset_agentic_app_service_host = var.cosmotech_asset_agentic_app_service_address
-  # cosmotech_asset_agentic_app_service_host = try(split("/", var.cosmotech_asset_agentic_app_service_address)[0], "")
   cosmotech_asset_agentic_app_service_path = try(trimprefix(var.cosmotech_asset_agentic_app_service_address, local.cosmotech_asset_agentic_app_service_host), "")
 
   run_api_enabled          = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")

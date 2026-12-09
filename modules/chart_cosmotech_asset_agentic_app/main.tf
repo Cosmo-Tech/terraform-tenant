@@ -27,10 +27,7 @@ locals {
     CLUSTER_DOMAIN                         = var.cluster_domain
     COSMOTECH_ASSET_AGENTIC_APP_URL_SUFFIX = local.url_suffix
     INGRESS_ENABLED                        = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
-
-
-    COSMOTECH_WEBAPP_URL = "todo"
-
+    COSMOTECH_BUSINESS_WEBAPP_URL = var.cosmotech_business_webapp_url
     COSMOTECH_ASSET_AGENTIC_APP_SECRET = kubernetes_secret.asset_agentic.metadata[0].name
   }
 

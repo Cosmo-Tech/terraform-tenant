@@ -133,3 +133,7 @@ variable "cluster_domain" {
 variable "tenant_recipe_modules" {
   type = list(string)
 }
+
+variable "cosmotech_business_webapp_url" {
+  type = string
+}
