@@ -127,7 +127,7 @@ locals {
     local.asset_data_layer_routes,
     local.asset_agentic_app_routes,
     local.business_webapp_routes,
-    )
+  )
 
   gateway_openapi_server_urls = merge(
     local.run_api_enabled ? { "[/openapi/cosmotech-run-api]" = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}" } : {},
