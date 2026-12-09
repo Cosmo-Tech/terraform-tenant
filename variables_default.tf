@@ -80,6 +80,15 @@ variable "cosmotech_asset_data_layer_storage_size" { default = 8 }
 variable "cosmotech_asset_data_layer_route_suffix" { default = "asset-api" } ## Path segment under which the Asset Data Layer API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
 
 
+## Cosmo Tech Asset Agentic App
+variable "cosmotech_asset_agentic_app_chart_name" { default = "cosmotech-asset-agentic-app" }
+variable "cosmotech_asset_agentic_app_chart_tag" { default = "0.2.0" }
+variable "cosmotech_asset_agentic_app_image_name" { default = "cosmotech-asset-agentic-app" }
+variable "cosmotech_asset_agentic_app_image_tag" { default = "0.3.1" }
+variable "cosmotech_asset_agentic_app_storage_size" { default = 8 }
+variable "cosmotech_asset_agentic_app_route_suffix" { default = "asset-agentic" }
+
+
 ## Cosmo Tech Asset Investment Planning API
 variable "cosmotech_asset_investment_planning_api_chart_name" { default = "cosmotech-asset-investment-planning-api" }
 variable "cosmotech_asset_investment_planning_api_chart_tag" { default = "0.2.0" }

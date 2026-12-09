@@ -75,3 +75,11 @@ variable "cosmotech_asset_data_layer_route_suffix" {
   description = "Gateway path segment under which the Asset Data Layer API is exposed"
   type        = string
 }
+
+variable "cosmotech_asset_agentic_app_service_address" {
+  type        = string
+}
+
+variable "cosmotech_asset_agentic_app_route_suffix" {
+  type        = string
+}

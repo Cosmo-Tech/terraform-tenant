@@ -32,6 +32,7 @@ locals {
 
     asset = [
       "chart_cosmotech_asset_data_layer",
+      "chart_cosmotech_asset_agentic_app",
       "chart_cosmotech_run_api",
       "chart_cosmotech_gateway",
       "chart_cosmotech_business_webapp",

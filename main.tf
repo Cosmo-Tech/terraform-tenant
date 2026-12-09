@@ -49,6 +49,13 @@ locals {
       pvc_name   = "pvc-${var.cluster_name}-${local.tenant_namespace}-csm-adl"
       create_pvc = true
     }
+    cosmotech-asset-agentic-app = {
+      module     = "chart_cosmotech_asset_agentic_app"
+      size       = var.cosmotech_asset_agentic_app_storage_size
+      main_name  = "${var.cluster_name}-${local.tenant_namespace}-csm-aap"
+      pvc_name   = "pvc-${var.cluster_name}-${local.tenant_namespace}-csm-aap"
+      create_pvc = true
+    }
     cosmotech-modeling-api = {
       module = "chart_cosmotech_modeling_api"
       size   = var.cosmotech_modeling_api_storage_size
@@ -350,11 +357,15 @@ module "chart_cosmotech_gateway" {
   cosmotech_asset_data_layer_service_address = try(one(module.chart_cosmotech_asset_data_layer[*].service_address), null)
   cosmotech_asset_data_layer_route_suffix    = var.cosmotech_asset_data_layer_route_suffix
 
+  cosmotech_asset_agentic_app_service_address = try(one(module.chart_cosmotech_asset_agentic_app[*].service_address), null)
+  cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
+
   depends_on = [
     time_sleep.timer,
     module.chart_cosmotech_run_api,
     module.chart_cosmotech_modeling_api,
     module.chart_cosmotech_asset_data_layer,
+    module.chart_cosmotech_asset_agentic_app,
     module.config_keycloak_realm,
   ]
 }
@@ -408,8 +419,8 @@ module "chart_cosmotech_asset_data_layer" {
   chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
   chart_name       = var.cosmotech_asset_data_layer_chart_name
   chart_tag        = var.cosmotech_asset_data_layer_chart_tag
-  # chart_release    = "cosmotech-asset-data-layer"
-  chart_release = "cosmotech-adl"
+  chart_release    = "cosmotech-asset-data-layer"
+  # chart_release = "cosmotech-adl"
 
   tenant_recipe_modules = local.tenant_recipe_modules
 
@@ -446,6 +457,45 @@ module "chart_cosmotech_asset_data_layer" {
   cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
   cosmotech_run_api_client_id       = try(one(module.config_keycloak_realm[*].keycloak_api_client_id), null)
   cosmotech_run_api_client_secret   = try(one(module.config_keycloak_realm[*].keycloak_api_client_secret), null)
+
+  depends_on = [
+    time_sleep.timer,
+    module.chart_cosmotech_run_api,
+    module.config_keycloak_realm,
+  ]
+}
+
+
+module "chart_cosmotech_asset_agentic_app" {
+  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") ? 1 : 0
+  source = "./modules/chart_cosmotech_asset_agentic_app"
+
+  namespace = local.tenant_namespace
+
+  registry             = var.registry
+  registry_auth_secret = var.registry_auth_secret
+
+  chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
+  chart_name       = var.cosmotech_asset_agentic_app_chart_name
+  chart_tag        = var.cosmotech_asset_agentic_app_chart_tag
+  chart_release    = "cosmotech-asset-agentic-app"
+
+  tenant_recipe_modules = local.tenant_recipe_modules
+
+  cosmotech_asset_agentic_app_image_name = "${var.image_prefix_product}${var.cosmotech_asset_agentic_app_image_name}"
+  cosmotech_asset_agentic_app_image_tag  = var.cosmotech_asset_agentic_app_image_tag
+
+  persistence_size  = local.persistences.cosmotech-asset-agentic-app["size"]
+  persistence_pvc   = local.persistences.cosmotech-asset-agentic-app["pvc_name"]
+  pvc_storage_class = local.storage_class_name
+
+  cluster_domain = local.cluster_domain
+
+  keycloak_client_id = try(one(module.config_keycloak_realm[*].keycloak_api_client_id), null)
+
+  # cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
+  # cosmotech_run_api_client_id       = try(one(module.config_keycloak_realm[*].keycloak_api_client_id), null)
+  # cosmotech_run_api_client_secret   = try(one(module.config_keycloak_realm[*].keycloak_api_client_secret), null)
 
   depends_on = [
     time_sleep.timer,

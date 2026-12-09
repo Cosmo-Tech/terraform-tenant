@@ -14,17 +14,26 @@ locals {
   }
   chart_release_name = "${var.chart_release}-${var.namespace}"
 
+  # Cosmo Tech Run API
   # Service address format: "<host>:<port>/<path>"
   cosmotech_run_api_service_host = try(split("/", var.cosmotech_run_api_service_address)[0], "")
   cosmotech_run_api_service_path = try(trimprefix(var.cosmotech_run_api_service_address, local.cosmotech_run_api_service_host), "")
 
-  # Asset Data Layer service address format is "<host>:<port>/<path>", same as the Run API
+  # Cosmo Tech Asset Data Layer
+  # Service address format: "<host>:<port>/<path>"
   cosmotech_asset_data_layer_service_host = try(split("/", var.cosmotech_asset_data_layer_service_address)[0], "")
   cosmotech_asset_data_layer_service_path = try(trimprefix(var.cosmotech_asset_data_layer_service_address, local.cosmotech_asset_data_layer_service_host), "")
+
+  # Cosmo Tech Asset Agentic App
+  # Service address format: "<host>:<port>/<path>"
+  cosmotech_asset_agentic_app_service_host = var.cosmotech_asset_agentic_app_service_address
+  # cosmotech_asset_agentic_app_service_host = try(split("/", var.cosmotech_asset_agentic_app_service_address)[0], "")
+  cosmotech_asset_agentic_app_service_path = try(trimprefix(var.cosmotech_asset_agentic_app_service_address, local.cosmotech_asset_agentic_app_service_host), "")
 
   run_api_enabled          = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
   modeling_api_enabled     = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
   asset_data_layer_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
+  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")
 
   # Each service declares its own routes, OpenAPI route and Swagger entry, only when its module is part of the tenant recipe.
 
@@ -76,12 +85,29 @@ locals {
     },
   ] : []
 
-  gateway_routes = concat(local.run_api_routes, local.modeling_api_routes, local.asset_data_layer_routes)
+  # Cosmo Tech Asset Agentic App: API served under /<suffix>/**, service path /<namespace>/asset-agentic, OpenAPI contract at /openapi.json
+  asset_agentic_app_routes = local.asset_agentic_app_enabled ? [
+    {
+      id         = "cosmotech-asset-agentic-app"
+      uri        = "http://${local.cosmotech_asset_agentic_app_service_host}"
+      predicates = ["Path=/${var.cosmotech_asset_agentic_app_route_suffix}/**"]
+      filters    = ["RewritePath=^/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}/(?<segment>.*), ${local.cosmotech_asset_agentic_app_service_path}/$\\{segment}"]
+    },
+    {
+      id         = "cosmotech-asset-agentic-app-openapi"
+      uri        = "http://${local.cosmotech_asset_agentic_app_service_host}"
+      predicates = ["Path=/openapi/cosmotech-asset-agentic-app"]
+      filters    = ["RewritePath=^/${var.namespace}/openapi/cosmotech-asset-agentic-app$, ${local.cosmotech_asset_agentic_app_service_path}/openapi.json"]
+    },
+  ] : []
+
+  gateway_routes = concat(local.run_api_routes, local.modeling_api_routes, local.asset_data_layer_routes, local.asset_agentic_app_routes)
 
   gateway_openapi_server_urls = merge(
     local.run_api_enabled ? { "[/openapi/cosmotech-run-api]" = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}" } : {},
     local.modeling_api_enabled ? { "[/openapi/cosmotech-modeling-api]" = "/${var.namespace}/${var.cosmotech_modeling_api_route_suffix}" } : {},
     local.asset_data_layer_enabled ? { "[/openapi/cosmotech-asset-data-layer]" = "/${var.namespace}/${var.cosmotech_asset_data_layer_route_suffix}" } : {},
+    local.asset_agentic_app_enabled ? { "[/openapi/cosmotech-asset-agentic-app]" = "/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}" } : {},
   )
 
   gateway_swagger_urls = concat(
@@ -89,6 +115,7 @@ locals {
     local.run_api_enabled ? [{ name = "cosmotech-run-api", url = "/openapi/cosmotech-run-api" }] : [],
     local.modeling_api_enabled ? [{ name = "cosmotech-modeling-api", url = "/openapi/cosmotech-modeling-api" }] : [],
     local.asset_data_layer_enabled ? [{ name = "cosmotech-asset-data-layer", url = "/openapi/cosmotech-asset-data-layer" }] : [],
+    local.asset_agentic_app_enabled ? [{ name = "cosmotech-asset-agentic-app", url = "/openapi/cosmotech-asset-agentic-app" }] : [],
   )
 }
 

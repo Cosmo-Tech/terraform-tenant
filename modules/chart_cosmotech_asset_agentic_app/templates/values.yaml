@@ -1,0 +1,51 @@
+config:
+  AGENT_DEBUG: "false"
+
+  ASSET_DATA_LAYER_MCP_URL: https://${CLUSTER_DOMAIN}/${NAMESPACE}/asset/mcp
+
+  AZURE_EMBEDDING_DEPLOYMENT: text-embedding-3-large
+  AZURE_OPENAI_DEPLOYMENT: gpt-6.1-sol
+  AZURE_OPENAI_ENDPOINT: https://csm-llm-copilot-fc.services.ai.azure.com
+  AZURE_OPENAI_REASONING_EFFORT: low
+
+  CHAT_COOKIE_SECURE: "true"
+  # CHAT_FRONTEND_URL: https://${CLUSTER_DOMAIN}/${NAMESPACE}/webapp-business/sign-in
+  CHAT_FRONTEND_URL: https://${COSMOTECH_WEBAPP_URL}
+  CHAT_PUBLIC_URL: https://${CLUSTER_DOMAIN}${COSMOTECH_ASSET_AGENTIC_APP_URL_SUFFIX}
+
+  CORS_ALLOWED_ORIGINS: '["http://localhost:3000","https://${CLUSTER_DOMAIN}"]'
+
+  KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID}
+  KEYCLOAK_ISSUER: https://${CLUSTER_DOMAIN}/keycloak/realms/${NAMESPACE}
+  KEYCLOAK_MCP_AUDIENCE: account
+  KEYCLOAK_SCOPE: openid mcp
+
+  MCP_URL: https://${CLUSTER_DOMAIN}/${NAMESPACE}/api/mcp
+
+image:
+  pullPolicy: IfNotPresent
+  repository: ${REGISTRY}/${COSMOTECH_ASSET_AGENTIC_APP_IMAGE_NAME}
+  tag: ${COSMOTECH_ASSET_AGENTIC_APP_IMAGE_TAG}
+
+imagePullSecrets:
+  - name: ${REGISTRY_AUTH_SECRET}
+
+ingress:
+  enabled: ${INGRESS_ENABLED}
+  annotations: {}
+  className: traefik
+  host: ${CLUSTER_DOMAIN}
+  path: ${COSMOTECH_ASSET_AGENTIC_APP_URL_SUFFIX}
+  tlsSecretName: letsencrypt-prod
+
+persistence:
+  existingClaim: ${PERSISTENCE_PVC}
+  size: ${PERSISTENCE_SIZE}
+  storageClass: ${PERSISTENCE_STORAGE_CLASS}
+
+replicaCount: 1
+
+secrets:
+  existingSecret: ${COSMOTECH_ASSET_AGENTIC_APP_SECRET}
+  azureOpenaiApiKeyKey: AZURE_OPENAI_API_KEY
+  keycloakClientSecretKey: KEYCLOAK_CLIENT_SECRET
