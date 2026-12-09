@@ -290,6 +290,9 @@ module "chart_cosmotech_gateway" {
   cosmotech_asset_agentic_app_service_address = try(one(module.chart_cosmotech_asset_agentic_app[*].service_address), null)
   cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
 
+  cosmotech_babylon_api_service_address = try(one(module.chart_cosmotech_babylon_api[*].service_address), null)
+  cosmotech_babylon_api_route_suffix = var.cosmotech_babylon_api_route_suffix
+
   cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
   cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
 
@@ -301,6 +304,7 @@ module "chart_cosmotech_gateway" {
     module.chart_cosmotech_asset_data_layer,
     module.chart_cosmotech_asset_agentic_app,
     module.chart_cosmotech_business_webapp,
+    module.chart_cosmotech_babylon_api,
     module.config_keycloak_realm,
   ]
 }
@@ -377,7 +381,6 @@ module "chart_cosmotech_run_api" {
     module.config_keycloak_realm,
   ]
 }
-
 
 module "chart_cosmotech_modeling_api" {
   count  = contains(local.tenant_recipe_modules, "chart_cosmotech_modeling_api") ? 1 : 0
