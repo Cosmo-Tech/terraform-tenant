@@ -415,6 +415,33 @@ module "chart_cosmotech_modeling_api" {
 }
 
 
+module "chart_cosmotech_babylon_api" {
+  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_babylon_api") ? 1 : 0
+  source = "./modules/chart_cosmotech_babylon_api"
+
+  namespace = local.tenant_namespace
+
+  registry             = var.registry
+  registry_auth_secret = var.registry_auth_secret
+
+  chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
+  chart_name       = var.cosmotech_babylon_api_chart_name
+  chart_tag        = var.cosmotech_babylon_api_chart_tag
+  chart_release    = "cosmotech-babylon-api"
+
+  cosmotech_babylon_api_image_name = "${var.image_prefix_product}${var.cosmotech_babylon_api_image_name}"
+  cosmotech_babylon_api_image_tag  = var.cosmotech_babylon_api_image_tag
+
+  allowed_git_hosts  = var.cosmotech_babylon_api_allowed_git_hosts
+  worker_secret_name = var.cosmotech_babylon_api_worker_secret_name
+
+  depends_on = [
+    time_sleep.timer,
+    module.chart_cosmotech_run_api
+  ]
+}
+
+
 module "chart_cosmotech_asset_data_layer" {
   count  = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer") ? 1 : 0
   source = "./modules/chart_cosmotech_asset_data_layer"
