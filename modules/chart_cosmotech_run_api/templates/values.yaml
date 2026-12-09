@@ -2,7 +2,7 @@ api:
   security:
     debug: ${API_SECURITY_DEBUG}
   servletContextPath: /
-  version: ${URL_SUFFIX}
+  version: ${VERSION}
   multiTenant: true
   serviceMonitor:
     name: "${NAME}-${NAMESPACE}"

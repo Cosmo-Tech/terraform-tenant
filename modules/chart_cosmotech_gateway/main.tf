@@ -15,7 +15,10 @@ locals {
 
   # Cosmo Tech Run API
   cosmotech_run_api_service_host = try(split("/", var.cosmotech_run_api_service_address)[0], "")
+  # cosmotech_run_api_service_host = "cosmotech-run-api-cosmotech-api.tenant-asset0.svc.cluster.local"
   cosmotech_run_api_service_path = try(trimprefix(var.cosmotech_run_api_service_address, local.cosmotech_run_api_service_host), "")
+  # cosmotech_run_api_service_path = "cosmotech-run-api-cosmotech-api.tenant-asset0.svc.cluster.local"
+  # cosmotech_run_api_service_path = "api"
 
   # Cosmo Tech Asset Data Layer
   cosmotech_asset_data_layer_service_host = try(split("/", var.cosmotech_asset_data_layer_service_address)[0], "")

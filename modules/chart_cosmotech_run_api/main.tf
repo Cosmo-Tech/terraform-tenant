@@ -19,7 +19,7 @@ locals {
     COSMOTECH_RUN_API_IMAGE_NAME        = var.cosmotech_run_api_image_name
     COSMOTECH_RUN_API_IMAGE_TAG         = var.cosmotech_run_api_image_tag
     NAME                                = var.chart_release
-    URL_SUFFIX                          = local.url_suffix
+    VERSION                             = var.cosmotech_run_api_route_suffix
     CLUSTER_DOMAIN                      = var.cluster_domain
     NAMESPACE_MONITORING                = "monitoring"
     KEYCLOAK_API_CLIENT_ID              = var.keycloak_api_client_id
@@ -54,7 +54,7 @@ locals {
     INGRESS_ENABLED                     = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
   }
 
-  url_suffix = "/${var.cosmotech_run_api_route_suffix}"
+  url_suffix = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}"
 
   database_role_prefix         = replace(var.namespace, "-", "_")
   raw_database_admin_username  = "cosmotech_api_admin"
