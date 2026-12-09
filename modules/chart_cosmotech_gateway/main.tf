@@ -14,19 +14,19 @@ locals {
   }
 
   # Cosmo Tech Run API
-  cosmotech_run_api_service_host = var.cosmotech_run_api_service_address
+  cosmotech_run_api_service_host = try(split("/", var.cosmotech_run_api_service_address)[0], "")
   cosmotech_run_api_service_path = try(trimprefix(var.cosmotech_run_api_service_address, local.cosmotech_run_api_service_host), "")
 
   # Cosmo Tech Asset Data Layer
-  cosmotech_asset_data_layer_service_host = var.cosmotech_asset_data_layer_service_address
+  cosmotech_asset_data_layer_service_host = try(split("/", var.cosmotech_asset_data_layer_service_address)[0], "")
   cosmotech_asset_data_layer_service_path = try(trimprefix(var.cosmotech_asset_data_layer_service_address, local.cosmotech_asset_data_layer_service_host), "")
 
   # Cosmo Tech Asset Agentic App
-  cosmotech_asset_agentic_app_service_host = var.cosmotech_asset_agentic_app_service_address
+  cosmotech_asset_agentic_app_service_host = try(split("/", var.cosmotech_asset_agentic_app_service_address)[0], "")
   cosmotech_asset_agentic_app_service_path = try(trimprefix(var.cosmotech_asset_agentic_app_service_address, local.cosmotech_asset_agentic_app_service_host), "")
 
   # Cosmo Tech Business Webapp
-  cosmotech_business_webapp_service_host = var.cosmotech_business_webapp_service_address
+  cosmotech_business_webapp_service_host = try(split("/", var.cosmotech_business_webapp_service_address)[0], "")
   cosmotech_business_webapp_service_path = try(trimprefix(var.cosmotech_business_webapp_service_address, local.cosmotech_business_webapp_service_host), "")
 
 
@@ -118,7 +118,13 @@ locals {
   ] : []
 
 
-  gateway_routes = concat(local.run_api_routes, local.modeling_api_routes, local.asset_data_layer_routes, local.asset_agentic_app_routes, local.business_webapp_routes)
+  gateway_routes = concat(
+    local.run_api_routes,
+    local.modeling_api_routes,
+    local.asset_data_layer_routes,
+    local.asset_agentic_app_routes,
+    local.business_webapp_routes,
+    )
 
   gateway_openapi_server_urls = merge(
     local.run_api_enabled ? { "[/openapi/cosmotech-run-api]" = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}" } : {},

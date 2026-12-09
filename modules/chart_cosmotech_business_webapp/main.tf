@@ -124,13 +124,39 @@ data "kubernetes_resources" "helm_release_secret" {
 }
 
 
+# data "kubernetes_resources" "services" {
+#   api_version    = "v1"
+#   kind           = "Service"
+#   namespace      = var.namespace
+#   label_selector = "app.kubernetes.io/instance=${var.webapp_name}"
+
+#   depends_on = [
+#     helm_release.cosmotech_business_webapp,
+#   ]
+# }
+
+# data "kubernetes_resources" "services" {
+#   api_version    = "v1"
+#   kind           = "Service"
+#   namespace      = var.namespace
+#   name           = "${var.webapp_name}-server"
+
+#   depends_on = [
+#     helm_release.cosmotech_business_webapp,
+#   ]
+# }
+
+
 data "kubernetes_resources" "services" {
   api_version    = "v1"
   kind           = "Service"
   namespace      = var.namespace
-  label_selector = "app.kubernetes.io/instance=${var.webapp_name}"
+  field_selector = "metadata.name=${var.webapp_name}-server"
 
   depends_on = [
     helm_release.cosmotech_business_webapp,
   ]
 }
+
+  # value = length(data.kubernetes_resources.services.objects) > 0 ? "${
+  # data.kubernetes_resources.services.objects[0].metadata.name}.${var.namespace}.svc.cluster.local:${data.kubernetes_resources.services.objects[0].spec.ports[0].port}${local.url_suffix}" : "known_after_apply"
