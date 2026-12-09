@@ -9,8 +9,8 @@ config:
   AZURE_OPENAI_REASONING_EFFORT: low
 
   CHAT_COOKIE_SECURE: "true"
-  CHAT_FRONTEND_URL: https://${COSMOTECH_BUSINESS_WEBAPP_URL}
-  CHAT_PUBLIC_URL: https://${CLUSTER_DOMAIN}${COSMOTECH_ASSET_AGENTIC_APP_URL_SUFFIX}
+  CHAT_FRONTEND_URL: https://${COSMOTECH_BUSINESS_WEBAPP_SERVICE_ADDRESS}
+  CHAT_PUBLIC_URL: https://${CLUSTER_DOMAIN}${URL_SUFFIX}
 
   CORS_ALLOWED_ORIGINS: '["http://localhost:3000","https://${CLUSTER_DOMAIN}"]'
 
@@ -34,7 +34,7 @@ ingress:
   annotations: {}
   className: traefik
   host: ${CLUSTER_DOMAIN}
-  path: ${COSMOTECH_ASSET_AGENTIC_APP_URL_SUFFIX}
+  path: ${URL_SUFFIX}
   tlsSecretName: letsencrypt-prod
 
 persistence:
@@ -45,6 +45,6 @@ persistence:
 replicaCount: 1
 
 secrets:
-  existingSecret: ${COSMOTECH_ASSET_AGENTIC_APP_SECRET}
+  existingSecret: ${AGENTIC_SECRET}
   azureOpenaiApiKeyKey: AZURE_OPENAI_API_KEY
   keycloakClientSecretKey: KEYCLOAK_CLIENT_SECRET

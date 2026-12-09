@@ -12,27 +12,30 @@ locals {
     GATEWAY_OPENAPI_SERVER_URLS  = local.gateway_openapi_server_urls
     GATEWAY_SWAGGER_URLS         = local.gateway_swagger_urls
   }
-  chart_release_name = "${var.chart_release}-${var.namespace}"
 
   # Cosmo Tech Run API
-  # Service address format: "<host>:<port>/<path>"
   cosmotech_run_api_service_host = var.cosmotech_run_api_service_address
   cosmotech_run_api_service_path = try(trimprefix(var.cosmotech_run_api_service_address, local.cosmotech_run_api_service_host), "")
 
   # Cosmo Tech Asset Data Layer
-  # Service address format: "<host>:<port>/<path>"
   cosmotech_asset_data_layer_service_host = var.cosmotech_asset_data_layer_service_address
   cosmotech_asset_data_layer_service_path = try(trimprefix(var.cosmotech_asset_data_layer_service_address, local.cosmotech_asset_data_layer_service_host), "")
 
   # Cosmo Tech Asset Agentic App
-  # Service address format: "<host>:<port>/<path>"
   cosmotech_asset_agentic_app_service_host = var.cosmotech_asset_agentic_app_service_address
   cosmotech_asset_agentic_app_service_path = try(trimprefix(var.cosmotech_asset_agentic_app_service_address, local.cosmotech_asset_agentic_app_service_host), "")
 
-  run_api_enabled          = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
-  modeling_api_enabled     = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
-  asset_data_layer_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
+  # Cosmo Tech Business Webapp
+  cosmotech_business_webapp_service_host = var.cosmotech_business_webapp_service_address
+  cosmotech_business_webapp_service_path = try(trimprefix(var.cosmotech_business_webapp_service_address, local.cosmotech_business_webapp_service_host), "")
+
+
+  run_api_enabled           = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
+  modeling_api_enabled      = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
+  asset_data_layer_enabled  = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
   asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")
+  business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
+
 
   # Each service declares its own routes, OpenAPI route and Swagger entry, only when its module is part of the tenant recipe.
 
@@ -52,6 +55,7 @@ locals {
     },
   ] : []
 
+
   # Cosmo Tech Modeling API: API served under /<suffix>/**, prefix stripped before forwarding
   modeling_api_routes = local.modeling_api_enabled ? [
     {
@@ -67,6 +71,7 @@ locals {
       filters    = ["RewritePath=^/${var.namespace}/openapi/cosmotech-modeling-api$, /openapi.yaml"]
     },
   ] : []
+
 
   # Cosmo Tech Asset Data Layer API: API served under /<suffix>/**, service path /<namespace>/asset, OpenAPI contract at /openapi.json
   asset_data_layer_routes = local.asset_data_layer_enabled ? [
@@ -84,6 +89,7 @@ locals {
     },
   ] : []
 
+
   # Cosmo Tech Asset Agentic App: API served under /<suffix>/**, service path /<namespace>/asset-agentic, OpenAPI contract at /openapi.json
   asset_agentic_app_routes = local.asset_agentic_app_enabled ? [
     {
@@ -100,7 +106,19 @@ locals {
     },
   ] : []
 
-  gateway_routes = concat(local.run_api_routes, local.modeling_api_routes, local.asset_data_layer_routes, local.asset_agentic_app_routes)
+
+  # Cosmo Tech Business Webapp
+  business_webapp_routes = local.business_webapp_enabled ? [
+    {
+      id         = "cosmotech-business-webapp"
+      uri        = "http://${local.cosmotech_business_webapp_service_host}"
+      predicates = ["Path=/${var.cosmotech_business_webapp_route_suffix}/**"]
+      filters    = ["RewritePath=^/${var.namespace}/${var.cosmotech_business_webapp_route_suffix}/(?<segment>.*), ${local.cosmotech_business_webapp_service_path}/$\\{segment}"]
+    },
+  ] : []
+
+
+  gateway_routes = concat(local.run_api_routes, local.modeling_api_routes, local.asset_data_layer_routes, local.asset_agentic_app_routes, local.business_webapp_routes)
 
   gateway_openapi_server_urls = merge(
     local.run_api_enabled ? { "[/openapi/cosmotech-run-api]" = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}" } : {},
@@ -121,7 +139,7 @@ locals {
 
 resource "helm_release" "cosmotech_gateway" {
   namespace  = var.namespace
-  name       = local.chart_release_name
+  name       = var.chart_release
   repository = var.chart_repository
   chart      = var.chart_name
   version    = var.chart_tag
@@ -157,5 +175,5 @@ data "kubernetes_resources" "helm_release_secret" {
   api_version    = "v1"
   kind           = "Secret"
   namespace      = var.namespace
-  label_selector = "owner=helm,name=${local.chart_release_name}"
+  label_selector = "owner=helm,name=${var.chart_release}"
 }

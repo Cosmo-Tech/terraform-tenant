@@ -19,8 +19,7 @@ variable "chart_tag" {
 }
 
 variable "webapp_name" {
-  description = "Webapp name, also used as Helm release name and URL path (/<namespace>/<webapp_name>)"
-  type        = string
+  type = string
 }
 
 variable "asset_data_layer_enabled" {
@@ -76,6 +75,10 @@ variable "keycloak_client_id" {
 
 variable "tenant_recipe_modules" {
   type = list(string)
+}
+
+variable "cosmotech_business_webapp_route_suffix" {
+  type = string
 }
 
 variable "cosmotech_run_api_route_suffix" {

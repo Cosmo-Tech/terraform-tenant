@@ -77,9 +77,17 @@ variable "cosmotech_asset_data_layer_route_suffix" {
 }
 
 variable "cosmotech_asset_agentic_app_service_address" {
-  type        = string
+  type = string
 }
 
 variable "cosmotech_asset_agentic_app_route_suffix" {
-  type        = string
+  type = string
+}
+
+variable "cosmotech_business_webapp_service_address" {
+  type = string
+}
+
+variable "cosmotech_business_webapp_route_suffix" {
+  type = string
 }

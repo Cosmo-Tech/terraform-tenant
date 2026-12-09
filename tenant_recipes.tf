@@ -56,7 +56,4 @@ locals {
 
   # Get the list of the required modules
   tenant_recipe_modules = local.tenant_recipes[var.tenant_type]
-
-  business_webapp_name                     = "webapp-${var.cosmotech_business_webapp_name}"
-  business_webapp_asset_data_layer_enabled = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
 }

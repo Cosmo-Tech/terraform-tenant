@@ -148,3 +148,7 @@ variable "api_security_debug" {
 variable "tenant_recipe_modules" {
   type = list(string)
 }
+
+variable "cosmotech_run_api_route_suffix" {
+  type = string
+}

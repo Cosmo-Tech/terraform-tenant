@@ -19,7 +19,7 @@ locals {
     COSMOTECH_RUN_API_IMAGE_NAME        = var.cosmotech_run_api_image_name
     COSMOTECH_RUN_API_IMAGE_TAG         = var.cosmotech_run_api_image_tag
     NAME                                = var.chart_release
-    URL_SUFFIX                          = local.cosmotech_run_api_url_suffix
+    URL_SUFFIX                          = local.url_suffix
     CLUSTER_DOMAIN                      = var.cluster_domain
     NAMESPACE_MONITORING                = "monitoring"
     KEYCLOAK_API_CLIENT_ID              = var.keycloak_api_client_id
@@ -53,9 +53,8 @@ locals {
     API_SECURITY_DEBUG                  = var.api_security_debug
     INGRESS_ENABLED                     = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
   }
-  chart_release_name = "${var.chart_release}-${var.namespace}"
 
-  cosmotech_run_api_url_suffix = "api"
+  url_suffix = "/${var.cosmotech_run_api_route_suffix}"
 
   database_role_prefix         = replace(var.namespace, "-", "_")
   raw_database_admin_username  = "cosmotech_api_admin"
@@ -133,7 +132,7 @@ resource "kubernetes_secret" "api_cert" {
 
 resource "helm_release" "cosmotech_run_api" {
   namespace  = var.namespace
-  name       = local.chart_release_name
+  name       = var.chart_release
   repository = var.chart_repository
   chart      = var.chart_name
   version    = var.chart_tag
@@ -226,7 +225,7 @@ data "kubernetes_resources" "services" {
   api_version    = "v1"
   kind           = "Service"
   namespace      = var.namespace
-  label_selector = "app.kubernetes.io/instance=${local.chart_release_name}"
+  label_selector = "app.kubernetes.io/instance=${var.chart_release}"
 
   depends_on = [
     helm_release.cosmotech_run_api,

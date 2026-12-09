@@ -86,7 +86,7 @@ variable "cosmotech_asset_agentic_app_chart_tag" { default = "0.2.0" }
 variable "cosmotech_asset_agentic_app_image_name" { default = "cosmotech-asset-agentic-app" }
 variable "cosmotech_asset_agentic_app_image_tag" { default = "0.3.1" }
 variable "cosmotech_asset_agentic_app_storage_size" { default = 8 }
-variable "cosmotech_asset_agentic_app_route_suffix" { default = "asset-agentic" }
+variable "cosmotech_asset_agentic_app_route_suffix" { default = "asset-agent" }
 
 
 ## Cosmo Tech Asset Investment Planning API
@@ -105,7 +105,7 @@ variable "cosmotech_asset_investment_planning_webapp_image_tag" { default = "1.0
 
 
 ## Cosmo Tech Business Webapp
-variable "cosmotech_business_webapp_name" { default = "business" }
+variable "cosmotech_business_webapp_name" { default = "cosmotech-business-webapp" }
 variable "cosmotech_business_webapp_organization_id" { default = "" }
 variable "cosmotech_business_webapp_extra_global_configuration" { default = {} }
 variable "cosmotech_business_webapp_chart_name" { default = "cosmotech-business-webapp" }
@@ -114,6 +114,7 @@ variable "cosmotech_business_webapp_image_name_server" { default = "cosmotech-bu
 variable "cosmotech_business_webapp_image_tag_server" { default = "v7.6.2-vanilla" }
 variable "cosmotech_business_webapp_image_name_functions" { default = "cosmotech-business-webapp-functions" }
 variable "cosmotech_business_webapp_image_tag_functions" { default = "v7.6.2-vanilla" }
+variable "cosmotech_business_webapp_route_suffix" { default = "webapp" }
 variable "powerbi_app_deploy" { default = false } ## Azure only
 
 

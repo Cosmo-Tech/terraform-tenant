@@ -97,7 +97,7 @@ module "config_keycloak_realm" {
   tenant_recipe_modules          = local.tenant_recipe_modules
 
   # Webapp Keycloak client only when the recipe deploys the business webapp
-  webapp_name = contains(local.tenant_recipe_modules, "chart_cosmotech_business_webapp") ? local.business_webapp_name : null
+  webapp_name = contains(local.tenant_recipe_modules, "chart_cosmotech_business_webapp") ? var.cosmotech_business_webapp_name : null
 
   mcp_enabled = var.mcp_enabled
 }
@@ -254,6 +254,58 @@ module "chart_redis" {
 }
 
 
+module "chart_cosmotech_gateway" {
+  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_gateway") ? 1 : 0
+  source = "./modules/chart_cosmotech_gateway"
+
+  namespace = local.tenant_namespace
+
+  registry             = var.registry
+  registry_auth_secret = var.registry_auth_secret
+
+  chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
+  chart_name       = var.cosmotech_gateway_chart_name
+  chart_tag        = var.cosmotech_gateway_chart_tag
+  chart_release    = "cosmotech-gateway"
+
+  cosmotech_gateway_image_name = "${var.image_prefix_product}${var.cosmotech_gateway_image_name}"
+  cosmotech_gateway_image_tag  = var.cosmotech_gateway_image_tag
+
+  cluster_domain = local.cluster_domain
+
+  keycloak_gateway_client_id = try(one(module.config_keycloak_realm[*].keycloak_gateway_client_id), null)
+
+  tenant_recipe_modules = local.tenant_recipe_modules
+
+
+  cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
+  cosmotech_run_api_route_suffix    = var.cosmotech_run_api_route_suffix
+
+  cosmotech_modeling_api_service_address = try(one(module.chart_cosmotech_modeling_api[*].service_address), null)
+  cosmotech_modeling_api_route_suffix    = var.cosmotech_modeling_api_route_suffix
+
+  cosmotech_asset_data_layer_service_address = try(one(module.chart_cosmotech_asset_data_layer[*].service_address), null)
+  cosmotech_asset_data_layer_route_suffix    = var.cosmotech_asset_data_layer_route_suffix
+
+  cosmotech_asset_agentic_app_service_address = try(one(module.chart_cosmotech_asset_agentic_app[*].service_address), null)
+  cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
+
+  cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
+  cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
+
+
+  depends_on = [
+    time_sleep.timer,
+    module.chart_cosmotech_run_api,
+    module.chart_cosmotech_modeling_api,
+    module.chart_cosmotech_asset_data_layer,
+    module.chart_cosmotech_asset_agentic_app,
+    module.chart_cosmotech_business_webapp,
+    module.config_keycloak_realm,
+  ]
+}
+
+
 module "chart_cosmotech_run_api" {
   count  = contains(local.tenant_recipe_modules, "chart_cosmotech_run_api") ? 1 : 0
   source = "./modules/chart_cosmotech_run_api"
@@ -315,57 +367,13 @@ module "chart_cosmotech_run_api" {
   keycloak_admin_client_id     = try(one(module.config_keycloak_realm[*].keycloak_admin_client_id), null)
   keycloak_admin_client_secret = try(one(module.config_keycloak_realm[*].keycloak_admin_client_secret), null)
 
+  cosmotech_run_api_route_suffix = var.cosmotech_run_api_route_suffix
+
   depends_on = [
     time_sleep.timer,
     module.chart_redis,
     module.chart_argo_workflows,
     module.config_harbor_project,
-    module.config_keycloak_realm,
-  ]
-}
-
-
-module "chart_cosmotech_gateway" {
-  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_gateway") ? 1 : 0
-  source = "./modules/chart_cosmotech_gateway"
-
-  namespace = local.tenant_namespace
-
-  registry             = var.registry
-  registry_auth_secret = var.registry_auth_secret
-
-  chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
-  chart_name       = var.cosmotech_gateway_chart_name
-  chart_tag        = var.cosmotech_gateway_chart_tag
-  chart_release    = "cosmotech-gateway"
-
-  cosmotech_gateway_image_name = "${var.image_prefix_product}${var.cosmotech_gateway_image_name}"
-  cosmotech_gateway_image_tag  = var.cosmotech_gateway_image_tag
-
-  cluster_domain = local.cluster_domain
-
-  keycloak_gateway_client_id = try(one(module.config_keycloak_realm[*].keycloak_gateway_client_id), null)
-
-  tenant_recipe_modules = local.tenant_recipe_modules
-
-  cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
-  cosmotech_run_api_route_suffix    = var.cosmotech_run_api_route_suffix
-
-  cosmotech_modeling_api_service_address = try(one(module.chart_cosmotech_modeling_api[*].service_address), null)
-  cosmotech_modeling_api_route_suffix    = var.cosmotech_modeling_api_route_suffix
-
-  cosmotech_asset_data_layer_service_address = try(one(module.chart_cosmotech_asset_data_layer[*].service_address), null)
-  cosmotech_asset_data_layer_route_suffix    = var.cosmotech_asset_data_layer_route_suffix
-
-  cosmotech_asset_agentic_app_service_address = try(one(module.chart_cosmotech_asset_agentic_app[*].service_address), null)
-  cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
-
-  depends_on = [
-    time_sleep.timer,
-    module.chart_cosmotech_run_api,
-    module.chart_cosmotech_modeling_api,
-    module.chart_cosmotech_asset_data_layer,
-    module.chart_cosmotech_asset_agentic_app,
     module.config_keycloak_realm,
   ]
 }
@@ -458,6 +466,8 @@ module "chart_cosmotech_asset_data_layer" {
   cosmotech_run_api_client_id       = try(one(module.config_keycloak_realm[*].keycloak_api_client_id), null)
   cosmotech_run_api_client_secret   = try(one(module.config_keycloak_realm[*].keycloak_api_client_secret), null)
 
+  cosmotech_asset_data_layer_route_suffix = var.cosmotech_asset_data_layer_route_suffix
+
   depends_on = [
     time_sleep.timer,
     module.chart_cosmotech_run_api,
@@ -496,6 +506,10 @@ module "chart_cosmotech_asset_agentic_app" {
   # cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
   # cosmotech_run_api_client_id       = try(one(module.config_keycloak_realm[*].keycloak_api_client_id), null)
   # cosmotech_run_api_client_secret   = try(one(module.config_keycloak_realm[*].keycloak_api_client_secret), null)
+
+  cosmotech_asset_agentic_app_route_suffix = var.cosmotech_asset_agentic_app_route_suffix
+
+  cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
 
   depends_on = [
     time_sleep.timer,
@@ -574,7 +588,7 @@ module "config_powerbi_app" {
 
   cluster_name = var.cluster_name
   namespace    = local.tenant_namespace
-  webapp_name  = local.business_webapp_name
+  webapp_name  = var.cosmotech_business_webapp_name
 
   depends_on = [
     module.kube_namespace,
@@ -592,9 +606,8 @@ module "chart_cosmotech_business_webapp" {
   cosmotech_run_api_route_suffix          = var.cosmotech_run_api_route_suffix
   cosmotech_asset_data_layer_route_suffix = var.cosmotech_asset_data_layer_route_suffix
 
-  webapp_name                = local.business_webapp_name
+  webapp_name                = var.cosmotech_business_webapp_name
   keycloak_client_id         = try(one(module.config_keycloak_realm[*].keycloak_webapp_client_id), null)
-  asset_data_layer_enabled   = local.business_webapp_asset_data_layer_enabled
   organization_id            = var.cosmotech_business_webapp_organization_id
   extra_global_configuration = var.cosmotech_business_webapp_extra_global_configuration
   tenant_recipe_modules      = local.tenant_recipe_modules
@@ -611,6 +624,10 @@ module "chart_cosmotech_business_webapp" {
   image_tag_functions  = var.cosmotech_business_webapp_image_tag_functions
 
   powerbi_tenant_id = contains(local.tenant_recipe_modules, "config_powerbi_app") ? var.azure_entra_tenant_id : ""
+
+  asset_data_layer_enabled = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
+
+  cosmotech_business_webapp_route_suffix = var.cosmotech_business_webapp_route_suffix
 
   depends_on = [
     time_sleep.timer,
