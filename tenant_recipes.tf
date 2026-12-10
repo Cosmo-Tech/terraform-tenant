@@ -14,6 +14,7 @@ locals {
       "config_harbor_project",
       "config_keycloak_realm",
       "config_superset_oauth",
+      "config_cosmotech_organization",
     ]
 
     modeling = [
@@ -28,6 +29,7 @@ locals {
       "config_harbor_project",
       "config_keycloak_realm",
       "config_superset_oauth",
+      "config_cosmotech_organization",
     ]
 
     asset = [
@@ -44,6 +46,7 @@ locals {
       "config_harbor_project",
       "config_keycloak_realm",
       "config_superset_oauth",
+      "config_cosmotech_organization",
     ]
 
     asset-investment-planning = [

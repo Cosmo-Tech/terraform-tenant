@@ -290,8 +290,8 @@ module "chart_cosmotech_gateway" {
   cosmotech_asset_agentic_app_service_address = try(one(module.chart_cosmotech_asset_agentic_app[*].service_address), null)
   cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
 
-  cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
-  cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
+  # cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
+  # cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
 
 
   depends_on = [
@@ -300,7 +300,6 @@ module "chart_cosmotech_gateway" {
     module.chart_cosmotech_modeling_api,
     module.chart_cosmotech_asset_data_layer,
     module.chart_cosmotech_asset_agentic_app,
-    module.chart_cosmotech_business_webapp,
     module.config_keycloak_realm,
   ]
 }
@@ -315,10 +314,11 @@ module "chart_cosmotech_run_api" {
   registry             = var.registry
   registry_auth_secret = var.registry_auth_secret
 
-  chart_repository                    = "oci://${var.registry}/${var.chart_prefix_product}"
-  chart_name                          = var.cosmotech_run_api_chart_name
-  chart_tag                           = var.cosmotech_run_api_chart_tag
-  chart_release                       = "cosmotech-run-api"
+  chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
+  chart_name       = var.cosmotech_run_api_chart_name
+  chart_tag        = var.cosmotech_run_api_chart_tag
+  # chart_release                       = "cosmotech-run-api"
+  chart_release                       = "cosmotech-run-api-${local.tenant_namespace}"
   mcp_enabled                         = var.mcp_enabled
   mcp_dashboard_enabled               = var.mcp_dashboard_enabled
   mcp_paths_to_exclude                = var.mcp_paths_to_exclude
@@ -406,9 +406,6 @@ module "chart_cosmotech_modeling_api" {
   s3_secret_key_password = try(one(module.chart_seaweedfs[*].s3_secret_key_argo_workflows_password), null)
 
   cluster_domain = local.cluster_domain
-
-  keycloak_babylon_client_id      = try(one(module.config_keycloak_realm[*].keycloak_babylon_client_id), null)
-  keycloak_babylon_client_secret  = try(one(module.config_keycloak_realm[*].keycloak_babylon_client_secret), null)
 
   depends_on = [
     time_sleep.timer,
@@ -512,11 +509,13 @@ module "chart_cosmotech_asset_agentic_app" {
 
   cosmotech_asset_agentic_app_route_suffix = var.cosmotech_asset_agentic_app_route_suffix
 
-  cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
+  # cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
+  # cosmotech_business_webapp_service_address = "cosmotech-business-webapp-server.${local.tenant_namespace}.svc.cluster.local:80"
+
+  cosmotech_business_webapp_url = "https://${local.cluster_domain}/${local.tenant_namespace}/${var.cosmotech_business_webapp_route_suffix}"
 
   depends_on = [
     time_sleep.timer,
-    module.chart_cosmotech_run_api,
     module.config_keycloak_realm,
   ]
 }
@@ -641,7 +640,7 @@ module "chart_cosmotech_business_webapp" {
   )
 
   keycloak_client_id                      = try(one(module.config_keycloak_realm[*].keycloak_webapp_client_id), null)
-  organization_id                         = try(one(module.chart_cosmotech_run_api[*].organization_id), null)
+  organization_id                         = try(one(module.config_cosmotech_organization[*].organization_id), null)
   extra_global_configuration              = var.cosmotech_business_webapp_extra_global_configuration
   tenant_recipe_modules                   = local.tenant_recipe_modules
   cosmotech_business_webapp_route_suffix  = var.cosmotech_business_webapp_route_suffix
@@ -691,5 +690,24 @@ module "config_superset_oauth_provider" {
 
   depends_on = [
     module.config_keycloak_realm
+  ]
+}
+
+
+module "config_cosmotech_organization" {
+  count  = contains(local.tenant_recipe_modules, "config_cosmotech_organization") ? 1 : 0
+  source = "./modules/config_cosmotech_organization"
+
+  namespace      = local.tenant_namespace
+  cluster_domain = local.cluster_domain
+
+  cosmotech_run_api_url = "https://${local.cluster_domain}/${local.tenant_namespace}/${var.cosmotech_run_api_route_suffix}/organizations"
+
+  keycloak_babylon_client_id     = try(one(module.config_keycloak_realm[*].keycloak_babylon_client_id), null)
+  keycloak_babylon_client_secret = try(one(module.config_keycloak_realm[*].keycloak_babylon_client_secret), null)
+
+  depends_on = [
+    module.chart_cosmotech_gateway,
+    # module.chart_cosmotech_run_api
   ]
 }

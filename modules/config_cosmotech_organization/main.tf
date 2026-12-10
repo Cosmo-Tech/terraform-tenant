@@ -1,8 +1,21 @@
+terraform {
+  required_providers {
+    kubectl = {
+      source = "alekc/kubectl"
+    }
+    postgresql = {
+      source = "cyrilgdn/postgresql"
+    }
+    http = {
+      source = "hashicorp/http"
+    }
+  }
+}
+
+
 locals {
   keycloak_token_endpoint = "https://${var.cluster_domain}/keycloak/realms/${var.namespace}/protocol/openid-connect/token"
   keycloak_access_token   = jsondecode(data.http.keycloak_admin_token.response_body).access_token
-
-  cosmotech_organizations_url = "https://${var.cluster_domain}${local.url_suffix}/organizations"
 
   raw_organizations_response = jsondecode(data.http.list_organizations.response_body)
   existing_organizations = try(
@@ -11,14 +24,11 @@ locals {
     local.raw_organizations_response
   )
 
-  # True if at least 1 organization found
-  any_organization_exists = length(local.existing_organizations) > 0
-
   # Get 1rst existing organization, or use the one created in POST
-  cosmotech_organization = (
-    local.any_organization_exists
+  found_cosmotech_organization = (
+    length(local.existing_organizations) > 0
     ? local.existing_organizations[0]
-    : jsondecode(data.http.create_organization[0].response_body)
+    : jsondecode(data.http.create_organization.response_body)
   )
 }
 
@@ -57,7 +67,7 @@ data "http" "keycloak_admin_token" {
 
 # 2. Get existing organizations
 data "http" "list_organizations" {
-  url    = local.cosmotech_organizations_url
+  url    = var.cosmotech_run_api_url
   method = "GET"
 
   request_headers = {
@@ -78,16 +88,14 @@ data "http" "list_organizations" {
   lifecycle {
     postcondition {
       condition     = self.status_code == 200
-      error_message = "Error on reading organizations on ${local.cosmotech_organizations_url} (${self.status_code}) : ${self.response_body}"
+      error_message = "Error on reading organizations on ${var.cosmotech_run_api_url} (${self.status_code}) : ${self.response_body}"
     }
   }
 }
 
 # 3. Create an organization if no organization found
 data "http" "create_organization" {
-  count = local.any_organization_exists ? 0 : 1
-
-  url    = local.cosmotech_organizations_url
+  url    = var.cosmotech_run_api_url
   method = "POST"
 
   request_headers = {
@@ -110,9 +118,13 @@ data "http" "create_organization" {
     max_delay_ms = 10000
   }
 
+  depends_on = [
+    data.http.list_organizations,
+  ]
+
   lifecycle {
     postcondition {
-      condition     = contains([200, 201], self.status_code)
+      condition     = contains([200, 201, 409], self.status_code)
       error_message = "Error while reading initial organization (${self.status_code}) : ${self.response_body}"
     }
   }

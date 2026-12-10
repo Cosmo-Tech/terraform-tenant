@@ -25,16 +25,16 @@ locals {
   cosmotech_asset_agentic_app_service_host = try(split("/", var.cosmotech_asset_agentic_app_service_address)[0], "")
   cosmotech_asset_agentic_app_service_path = try(trimprefix(var.cosmotech_asset_agentic_app_service_address, local.cosmotech_asset_agentic_app_service_host), "")
 
-  # Cosmo Tech Business Webapp
-  cosmotech_business_webapp_service_host = try(split("/", var.cosmotech_business_webapp_service_address)[0], "")
-  cosmotech_business_webapp_service_path = try(trimprefix(var.cosmotech_business_webapp_service_address, local.cosmotech_business_webapp_service_host), "")
+  # # Cosmo Tech Business Webapp
+  # cosmotech_business_webapp_service_host = try(split("/", var.cosmotech_business_webapp_service_address)[0], "")
+  # cosmotech_business_webapp_service_path = try(trimprefix(var.cosmotech_business_webapp_service_address, local.cosmotech_business_webapp_service_host), "")
 
 
   run_api_enabled           = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
   modeling_api_enabled      = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
   asset_data_layer_enabled  = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
   asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")
-  business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
+  # business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
 
 
   # Each service declares its own routes, OpenAPI route and Swagger entry, only when its module is part of the tenant recipe.

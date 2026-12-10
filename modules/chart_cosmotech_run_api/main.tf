@@ -6,10 +6,6 @@ terraform {
     postgresql = {
       source = "cyrilgdn/postgresql"
     }
-    http = {
-      source  = "hashicorp/http"
-      version = "~> 3.4"
-    }
   }
 }
 
