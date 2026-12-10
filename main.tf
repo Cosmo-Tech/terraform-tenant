@@ -638,6 +638,7 @@ module "chart_cosmotech_business_webapp" {
   )
 
   keycloak_client_id                      = try(one(module.config_keycloak_realm[*].keycloak_webapp_client_id), null)
+  organization_id                         = try(one(module.chart_cosmotech_run_api[*].organization_id), null)
   extra_global_configuration              = var.cosmotech_business_webapp_extra_global_configuration
   tenant_recipe_modules                   = local.tenant_recipe_modules
   cosmotech_business_webapp_route_suffix  = var.cosmotech_business_webapp_route_suffix
