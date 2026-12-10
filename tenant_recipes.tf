@@ -19,6 +19,7 @@ locals {
 
     modeling = [
       "chart_cosmotech_run_api",
+      "chart_cosmotech_babylon_api",
       "chart_cosmotech_gateway",
       "chart_cosmotech_modeling_api",
       "chart_argo_workflows",
