@@ -63,6 +63,10 @@ variable "image_tag_functions" {
   type = string
 }
 
+variable "image_prefix_product" {
+  type = string
+}
+
 variable "powerbi_tenant_id" {
   type    = string
   default = ""

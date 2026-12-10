@@ -603,38 +603,54 @@ module "chart_cosmotech_business_webapp" {
   namespace      = local.tenant_namespace
   cluster_domain = local.cluster_domain
 
-  cosmotech_run_api_route_suffix          = var.cosmotech_run_api_route_suffix
-  cosmotech_asset_data_layer_route_suffix = var.cosmotech_asset_data_layer_route_suffix
-
-  webapp_name                = var.cosmotech_business_webapp_name
-  keycloak_client_id         = try(one(module.config_keycloak_realm[*].keycloak_webapp_client_id), null)
-  organization_id            = var.cosmotech_business_webapp_organization_id
-  extra_global_configuration = var.cosmotech_business_webapp_extra_global_configuration
-  tenant_recipe_modules      = local.tenant_recipe_modules
-  registry                   = var.registry
-  registry_auth_secret       = var.registry_auth_secret
+  webapp_name          = var.cosmotech_business_webapp_name
+  registry             = var.registry
+  registry_auth_secret = var.registry_auth_secret
 
   chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
   chart_name       = var.cosmotech_business_webapp_chart_name
   chart_tag        = var.cosmotech_business_webapp_chart_tag
 
-  image_name_server    = "${var.image_prefix_product}${var.cosmotech_business_webapp_image_name_server}"
-  image_tag_server     = var.cosmotech_business_webapp_image_tag_server
-  image_name_functions = "${var.image_prefix_product}${var.cosmotech_business_webapp_image_name_functions}"
-  image_tag_functions  = var.cosmotech_business_webapp_image_tag_functions
+  image_prefix_product = var.image_prefix_product
 
-  powerbi_tenant_id = contains(local.tenant_recipe_modules, "config_powerbi_app") ? var.azure_entra_tenant_id : ""
+  image_name_server = (
+    var.tenant_type == "run" ? var.cosmotech_business_webapp_generic_image_name_server :
+    var.tenant_type == "asset" ? var.cosmotech_business_webapp_asset_image_name_server :
+    var.cosmotech_business_webapp_generic_image_name_server
+  )
 
-  asset_data_layer_enabled = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
+  image_tag_server = (
+    var.tenant_type == "run" ? var.cosmotech_business_webapp_generic_image_tag_server :
+    var.tenant_type == "asset" ? var.cosmotech_business_webapp_asset_image_tag_server :
+    var.cosmotech_business_webapp_generic_image_tag_server
+  )
 
-  cosmotech_business_webapp_route_suffix = var.cosmotech_business_webapp_route_suffix
+  image_name_functions = (
+    var.tenant_type == "run" ? var.cosmotech_business_webapp_generic_image_name_functions :
+    var.tenant_type == "asset" ? var.cosmotech_business_webapp_asset_image_name_functions :
+    var.cosmotech_business_webapp_generic_image_name_functions
+  )
+
+  image_tag_functions = (
+    var.tenant_type == "run" ? var.cosmotech_business_webapp_generic_image_tag_functions :
+    var.tenant_type == "asset" ? var.cosmotech_business_webapp_asset_image_tag_functions :
+    var.cosmotech_business_webapp_generic_image_tag_functions
+  )
+
+  keycloak_client_id                      = try(one(module.config_keycloak_realm[*].keycloak_webapp_client_id), null)
+  extra_global_configuration              = var.cosmotech_business_webapp_extra_global_configuration
+  tenant_recipe_modules                   = local.tenant_recipe_modules
+  cosmotech_business_webapp_route_suffix  = var.cosmotech_business_webapp_route_suffix
+  cosmotech_run_api_route_suffix          = var.cosmotech_run_api_route_suffix
+  cosmotech_asset_data_layer_route_suffix = var.cosmotech_asset_data_layer_route_suffix
+  powerbi_tenant_id                       = contains(local.tenant_recipe_modules, "config_powerbi_app") ? var.azure_entra_tenant_id : ""
+  asset_data_layer_enabled                = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
 
   depends_on = [
     time_sleep.timer,
     module.config_keycloak_realm,
     module.chart_cosmotech_run_api,
     module.chart_cosmotech_asset_data_layer,
-    module.config_powerbi_app,
   ]
 }
 
