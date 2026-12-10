@@ -1,7 +1,5 @@
 locals {
   keycloak_token_endpoint = "https://${var.cluster_domain}/keycloak/realms/${var.namespace}/protocol/openid-connect/token"
-  keycloak_client_id      = data.kubernetes_secret.babylon_config.data["keycloak_client_id"]
-  keycloak_client_secret  = data.kubernetes_secret.babylon_config.data["keycloak_client_secret"]
   keycloak_access_token   = jsondecode(data.http.keycloak_admin_token.response_body).access_token
 
   cosmotech_organizations_url = "https://${var.cluster_domain}${local.url_suffix}/organizations"
@@ -25,14 +23,6 @@ locals {
 }
 
 
-# Babylon client is used to auth on the Run API
-data "kubernetes_secret" "babylon_config" {
-  metadata {
-    namespace = var.namespace
-    name      = "babylon-config"
-  }
-}
-
 
 # 1. Keycloak Bearer Token
 data "http" "keycloak_admin_token" {
@@ -46,8 +36,8 @@ data "http" "keycloak_admin_token" {
 
   request_body = join("&", [
     "grant_type=client_credentials",
-    "client_id=${urlencode(local.keycloak_client_id)}",
-    "client_secret=${urlencode(local.keycloak_client_secret)}"
+    "client_id=${urlencode(var.keycloak_babylon_client_id)}",
+    "client_secret=${urlencode(var.keycloak_babylon_client_secret)}"
   ])
 
   retry {

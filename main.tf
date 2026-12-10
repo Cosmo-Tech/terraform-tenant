@@ -407,6 +407,9 @@ module "chart_cosmotech_modeling_api" {
 
   cluster_domain = local.cluster_domain
 
+  keycloak_babylon_client_id      = try(one(module.config_keycloak_realm[*].keycloak_babylon_client_id), null)
+  keycloak_babylon_client_secret  = try(one(module.config_keycloak_realm[*].keycloak_babylon_client_secret), null)
+
   depends_on = [
     time_sleep.timer,
     module.chart_argo_workflows,
