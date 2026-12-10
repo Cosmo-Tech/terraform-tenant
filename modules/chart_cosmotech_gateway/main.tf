@@ -15,10 +15,7 @@ locals {
 
   # Cosmo Tech Run API
   cosmotech_run_api_service_host = try(split("/", var.cosmotech_run_api_service_address)[0], "")
-  # cosmotech_run_api_service_host = "cosmotech-run-api-cosmotech-api.tenant-asset0.svc.cluster.local"
   cosmotech_run_api_service_path = try(trimprefix(var.cosmotech_run_api_service_address, local.cosmotech_run_api_service_host), "")
-  # cosmotech_run_api_service_path = "cosmotech-run-api-cosmotech-api.tenant-asset0.svc.cluster.local"
-  # cosmotech_run_api_service_path = "api"
 
   # Cosmo Tech Asset Data Layer
   cosmotech_asset_data_layer_service_host = try(split("/", var.cosmotech_asset_data_layer_service_address)[0], "")
@@ -110,15 +107,15 @@ locals {
   ] : []
 
 
-  # Cosmo Tech Business Webapp
-  business_webapp_routes = local.business_webapp_enabled ? [
-    {
-      id         = "cosmotech-business-webapp"
-      uri        = "http://${local.cosmotech_business_webapp_service_host}"
-      predicates = ["Path=/${var.cosmotech_business_webapp_route_suffix}/**"]
-      filters    = ["RewritePath=^/${var.namespace}/${var.cosmotech_business_webapp_route_suffix}/(?<segment>.*), ${local.cosmotech_business_webapp_service_path}/$\\{segment}"]
-    },
-  ] : []
+  # # Cosmo Tech Business Webapp /tenant-<name>/webapp
+  # business_webapp_routes = local.business_webapp_enabled ? [
+  #   {
+  #     id         = "cosmotech-business-webapp"
+  #     uri        = "http://${local.cosmotech_business_webapp_service_host}"
+  #     predicates = ["Path=/${var.cosmotech_business_webapp_route_suffix}/**"]
+  #     filters    = ["RewritePath=^/${var.namespace}/${var.cosmotech_business_webapp_route_suffix}/?(?<segment>.*), /$\{segment}"]
+  #   },
+  # ] : []
 
 
   gateway_routes = concat(
@@ -126,7 +123,7 @@ locals {
     local.modeling_api_routes,
     local.asset_data_layer_routes,
     local.asset_agentic_app_routes,
-    local.business_webapp_routes,
+    # local.business_webapp_routes,
   )
 
   gateway_openapi_server_urls = merge(

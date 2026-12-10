@@ -1,7 +1,8 @@
 name: ${WEBAPP_NAME}
 
 ingress:
-  enabled: ${INGRESS_ENABLED}
+  enabled: true
+  # enabled: ${INGRESS_ENABLED}
 
 keycloak:
   realmUrl: ${KEYCLOAK_REALM_URL}
