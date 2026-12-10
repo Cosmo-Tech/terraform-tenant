@@ -291,7 +291,7 @@ module "chart_cosmotech_gateway" {
   cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
 
   cosmotech_babylon_api_service_address = try(one(module.chart_cosmotech_babylon_api[*].service_address), null)
-  cosmotech_babylon_api_route_suffix = var.cosmotech_babylon_api_route_suffix
+  cosmotech_babylon_api_route_suffix    = var.cosmotech_babylon_api_route_suffix
 
   cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
   cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
