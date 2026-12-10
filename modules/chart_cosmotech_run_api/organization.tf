@@ -1,8 +1,8 @@
 locals {
   keycloak_token_endpoint = "https://${var.cluster_domain}/keycloak/realms/${var.namespace}/protocol/openid-connect/token"
-  keycloak_client_id     = data.kubernetes_secret.babylon_config.data["keycloak_client_id"]
-  keycloak_client_secret = data.kubernetes_secret.babylon_config.data["keycloak_client_secret"]
-  keycloak_access_token = jsondecode(data.http.keycloak_admin_token.response_body).access_token
+  keycloak_client_id      = data.kubernetes_secret.babylon_config.data["keycloak_client_id"]
+  keycloak_client_secret  = data.kubernetes_secret.babylon_config.data["keycloak_client_secret"]
+  keycloak_access_token   = jsondecode(data.http.keycloak_admin_token.response_body).access_token
 
   cosmotech_organizations_url = "https://${var.cluster_domain}${local.url_suffix}/organizations"
 

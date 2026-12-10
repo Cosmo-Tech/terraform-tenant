@@ -29,7 +29,7 @@ variable "asset_data_layer_enabled" {
 }
 
 variable "organization_id" {
-  type    = string
+  type = string
 }
 
 variable "extra_global_configuration" {

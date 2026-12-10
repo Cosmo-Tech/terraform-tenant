@@ -15,8 +15,8 @@ locals {
     AZURE_TENANT_ID               = ""
     COSMOTECH_API_SCOPE           = "https://${var.cluster_domain}/platform"
     ORGANIZATION_ID               = var.organization_id
-    PUBLIC_URL            = local.url_suffix
-    WORKSPACES_IDS_FILTER = null
+    PUBLIC_URL                    = local.url_suffix
+    WORKSPACES_IDS_FILTER         = null
   }
 
   global_configuration_api = var.asset_data_layer_enabled ? {
