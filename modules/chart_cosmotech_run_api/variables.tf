@@ -114,10 +114,6 @@ variable "mcp_enabled" {
   type = bool
 }
 
-variable "mcp_dashboard_enabled" {
-  type = bool
-}
-
 variable "mcp_required_approval" {
   type = bool
 }

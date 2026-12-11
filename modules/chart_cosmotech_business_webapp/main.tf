@@ -5,9 +5,7 @@ locals {
   keycloak_client_id = var.keycloak_client_id # created in config_keycloak_realm (client_webapp.tf)
   keycloak_realm_url = "https://${var.cluster_domain}/keycloak/realms/${var.namespace}"
 
-  asset_api_url_suffix = contains(var.tenant_recipe_modules, "chart_cosmotech_gateway") ? var.cosmotech_asset_data_layer_route_suffix : "asset"
-  run_api_url_suffix   = contains(var.tenant_recipe_modules, "chart_cosmotech_gateway") ? var.cosmotech_run_api_route_suffix : "api"
-  run_api_url          = "https://${var.cluster_domain}/${var.namespace}/${local.run_api_url_suffix}"
+  run_api_url = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_run_api_route_suffix}"
 
   global_configuration_common = {
     APP_REGISTRATION_CLIENT_ID    = ""
@@ -21,16 +19,26 @@ locals {
     WORKSPACES_IDS_FILTER         = null
   }
 
-  global_configuration_api = var.asset_data_layer_enabled ? {
+  global_configuration_api = var.cosmotech_asset_data_layer_enabled ? {
     RUN_API_URL = local.run_api_url
-    ADL_API_URL = "https://${var.cluster_domain}/${var.namespace}/${local.asset_api_url_suffix}"
+    ADL_API_URL = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_asset_data_layer_route_suffix}"
     } : {
     DEFAULT_BASE_PATH = local.run_api_url
   }
 
+  global_configuration_asset_agentic_app = var.mcp_enabled ? {
+    COPILOT_URL_AGENTOS         = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}/agents/asset-copilot/runs"
+    COPILOT_URL_FOUNDRY         = "https://${var.cosmotech_asset_agentic_app_foundry_name}.services.ai.azure.com/api/projects/${var.cosmotech_asset_agentic_app_foundry_project_name}"
+    FOUNDRY_AGENT_NAME          = "# ${var.cosmotech_asset_agentic_app_foundry_agent_name}"
+    FOUNDRY_ENTRA_TENANT_ID     = var.cosmotech_asset_agentic_app_foundry_entra_tenant_id
+    FOUNDRY_ENTRA_CLIENT_ID     = var.cosmotech_asset_agentic_app_foundry_entra_client_id
+    FOUNDRY_ENTRA_REDIRECT_PATH = "foundry-auth.html"
+  } : null
+
   global_configuration = merge(
     local.global_configuration_common,
     local.global_configuration_api,
+    local.global_configuration_asset_agentic_app,
     var.extra_global_configuration,
   )
 
@@ -45,9 +53,9 @@ locals {
     GLOBAL_CONFIGURATION = jsonencode(local.global_configuration) # JSON is valid YAML
     REGISTRY             = var.registry
     REGISTRY_AUTH_SECRET = var.registry_auth_secret
-    IMAGE_NAME_SERVER    = var.image_name_server
+    IMAGE_NAME_SERVER    = "${var.image_prefix_product}${var.image_name_server}"
     IMAGE_TAG_SERVER     = var.image_tag_server
-    IMAGE_NAME_FUNCTIONS = var.image_name_functions
+    IMAGE_NAME_FUNCTIONS = "${var.image_prefix_product}${var.image_name_functions}"
     IMAGE_TAG_FUNCTIONS  = var.image_tag_functions
     INGRESS_ENABLED      = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
   }

@@ -1,20 +1,23 @@
 locals {
   chart_values_file = templatefile("${path.module}/templates/values.yaml", local.chart_values)
   chart_values = {
-    NAMESPACE                                 = var.namespace
-    REGISTRY                                  = var.registry
-    REGISTRY_AUTH_SECRET                      = var.registry_auth_secret
-    COSMOTECH_ASSET_AGENTIC_APP_IMAGE_NAME    = var.cosmotech_asset_agentic_app_image_name
-    COSMOTECH_ASSET_AGENTIC_APP_IMAGE_TAG     = var.cosmotech_asset_agentic_app_image_tag
-    PERSISTENCE_PVC                           = var.persistence_pvc
-    PERSISTENCE_SIZE                          = var.persistence_size
-    PERSISTENCE_STORAGE_CLASS                 = var.pvc_storage_class
-    KEYCLOAK_CLIENT_ID                        = var.keycloak_client_id
-    CLUSTER_DOMAIN                            = var.cluster_domain
-    URL_SUFFIX                                = local.url_suffix
-    AGENTIC_SECRET                            = kubernetes_secret.asset_agentic.metadata[0].name
-    COSMOTECH_BUSINESS_WEBAPP_SERVICE_ADDRESS = var.cosmotech_business_webapp_service_address
-    INGRESS_ENABLED                           = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
+    NAMESPACE                              = var.namespace
+    REGISTRY                               = var.registry
+    REGISTRY_AUTH_SECRET                   = var.registry_auth_secret
+    COSMOTECH_ASSET_AGENTIC_APP_IMAGE_NAME = var.cosmotech_asset_agentic_app_image_name
+    COSMOTECH_ASSET_AGENTIC_APP_IMAGE_TAG  = var.cosmotech_asset_agentic_app_image_tag
+    PERSISTENCE_PVC                        = var.persistence_pvc
+    PERSISTENCE_SIZE                       = var.persistence_size
+    PERSISTENCE_STORAGE_CLASS              = var.pvc_storage_class
+    KEYCLOAK_CLIENT_ID                     = var.keycloak_client_id
+    CLUSTER_DOMAIN                         = var.cluster_domain
+    # URL_SUFFIX                             = local.url_suffix
+    COSMOTECH_ASSET_AGENTIC_APP_ROUTE_SUFFIX = var.cosmotech_asset_agentic_app_route_suffix
+    COSMOTECH_RUN_API_ROUTE_SUFFIX           = var.cosmotech_run_api_route_suffix
+    COSMOTECH_ASSET_DATA_LAYER_ROUTE_SUFFIX  = var.cosmotech_asset_data_layer_route_suffix
+    COSMOTECH_BUSINESS_WEBAPP_ROUTE_SUFFIX   = var.cosmotech_business_webapp_route_suffix
+    INGRESS_ENABLED                          = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
+    AGENTIC_SECRET                           = kubernetes_secret.asset_agent.metadata[0].name
   }
 
   url_suffix = "/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}"
@@ -43,7 +46,7 @@ resource "helm_release" "cosmotech_asset_agentic_app" {
 
   depends_on = [
     var.namespace,
-    kubernetes_secret.asset_agentic,
+    kubernetes_secret.asset_agent,
   ]
 }
 
@@ -74,14 +77,14 @@ data "kubernetes_resources" "services" {
 }
 
 
-resource "kubernetes_secret" "asset_agentic" {
+resource "kubernetes_secret" "asset_agent" {
   metadata {
-    name      = "asset-agentic"
+    name      = "asset-agent"
     namespace = var.namespace
   }
 
   data = {
-    AZURE_OPENAI_API_KEY = "changeme"
+    AZURE_OPENAI_API_KEY = data.azapi_resource_action.foundry_keys.output.key1
     # KEYCLOAK_CLIENT_SECRET = "changeme"
   }
 
