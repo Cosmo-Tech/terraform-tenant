@@ -13,6 +13,7 @@ terraform {
 locals {
   chart_values_file = templatefile("${path.module}/templates/values.yaml", local.chart_values)
   chart_values = {
+    BASE_URL                            = var.base_url
     NAMESPACE                           = var.namespace
     REGISTRY                            = var.registry
     REGISTRY_AUTH_SECRET                = var.registry_auth_secret
@@ -32,6 +33,8 @@ locals {
     S3_BUCKET                           = var.s3_bucket
     S3_USERNAME                         = data.kubernetes_secret.s3.data[var.s3_secret_key_username]
     S3_PASSWORD                         = data.kubernetes_secret.s3.data[var.s3_secret_key_password]
+    S3_PRESIGNED_URL_TTL_MINUTES        = var.s3_presigned_url_ttl_minutes
+    S3_PRESIGNED_URL_SUFFIX             = var.s3_presigned_url_suffix
     DB_HOST                             = var.database_host
     DB_NAME                             = var.database_name
     DB_ADMIN_USERNAME                   = local.database_admin_username

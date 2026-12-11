@@ -42,6 +42,23 @@ locals {
       predicates = ["Path=/openapi/cosmotech-run-api"]
       filters    = ["RewritePath=^/${var.namespace}/openapi/cosmotech-run-api$, ${local.cosmotech_run_api_service_path}/openapi.yaml"]
     },
+    {
+      id  = "seaweedfs-presigned-download"
+      uri = "http://${var.seaweedfs_service_address}"
+      predicates = [
+        "Path=/${var.seaweedfs_service_route_suffix}/**",
+        "Method=GET,HEAD",
+        "Query=X-Amz-Signature",
+        "Query=X-Amz-Algorithm, AWS4-HMAC-SHA256",
+        "Query=X-Amz-Credential",
+        "Query=X-Amz-Expires",
+      ]
+      filters = [
+        "SetRequestHostHeader=${var.seaweedfs_service_address}",
+        "RemoveRequestHeader=Authorization",
+        "RewritePath=^/(${var.namespace}/)?${var.seaweedfs_service_route_suffix}/(?<segment>.*), /${var.seaweedfs_service_output_bucket_name}/${segment}",
+      ]
+    },
   ] : []
 
   # Cosmo Tech Modeling API: API served under /<suffix>/**, prefix stripped before forwarding

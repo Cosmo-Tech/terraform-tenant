@@ -53,6 +53,8 @@ variable "api_compression_response_enabled" { default = true }
 variable "api_compression_response_min_size" { default = "1MB" }
 variable "api_compression_response_mime_types" { default = "application/octet-stream,text/csv,text/plain,application/json" }
 variable "api_security_debug" { default = false }
+variable "s3_presigned_url_ttl_minutes" { default = 15 }
+variable "s3_presigned_url_suffix" { default = "files" }
 
 
 ## Cosmo Tech Gateway

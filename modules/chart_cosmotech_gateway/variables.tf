@@ -46,9 +46,23 @@ variable "tenant_recipe_modules" {
   type = list(string)
 }
 
+variable "seaweedfs_service_address" {
+  description = "Formatted: \"<host>:<port>\""
+  type        = string
+}
+
+variable "seaweedfs_service_route_suffix" {
+  description = "Gateway path segment under which the SeaweedFS service is exposed"
+  type        = string
+}
+
 variable "cosmotech_run_api_service_address" {
   description = "Formatted: \"<host>:<port>/<path>\""
   type        = string
+}
+
+variable "seaweedfs_service_output_bucket_name" {
+  type = string
 }
 
 variable "cosmotech_run_api_route_suffix" {
