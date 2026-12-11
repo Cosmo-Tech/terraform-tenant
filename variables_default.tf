@@ -53,7 +53,6 @@ variable "cosmotech_run_api_image_name" { default = "cosmotech-api" }
 variable "cosmotech_run_api_image_tag" { default = "5.5.0" }
 variable "cosmotech_run_api_route_suffix" { default = "run-api" } ## Path segment under which the Run API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
 variable "mcp_enabled" { default = false }
-variable "mcp_dashboard_enabled" { default = false }
 variable "mcp_paths_to_exclude" { default = "" }
 variable "mcp_required_approval" { default = true }
 variable "api_compression_response_enabled" { default = true }
@@ -87,6 +86,14 @@ variable "cosmotech_asset_agentic_app_image_name" { default = "cosmotech-asset-a
 variable "cosmotech_asset_agentic_app_image_tag" { default = "0.3.1" }
 variable "cosmotech_asset_agentic_app_storage_size" { default = 8 }
 variable "cosmotech_asset_agentic_app_route_suffix" { default = "asset-agent" }
+
+
+variable "cosmotech_asset_agentic_app_foundry_agent_name" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_project_name" { default = "csm-llm-agentic-asset" }
+variable "cosmotech_asset_agentic_app_foundry_name" { default = "csm-llm-copilot-fc" }
+variable "cosmotech_asset_agentic_app_foundry_subscription_id" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_entra_tenant_id" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_entra_client_id" { default = "changeme" }
 
 
 ## Cosmo Tech Asset Investment Planning API

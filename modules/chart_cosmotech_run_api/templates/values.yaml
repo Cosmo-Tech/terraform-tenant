@@ -27,10 +27,10 @@ config:
       namespace: ${NAMESPACE}
       api:
         mcp:
-          dashboard-enabled: ${MCP_DASHBOARD_ENABLED}
           enabled: ${MCP_ENABLED}
-          paths-to-exclude: ${MCP_PATHS_TO_EXCLUDE}
+          dashboard-enabled: ${MCP_ENABLED}
           required-approval: ${MCP_REQUIRED_APPROVAL}
+          paths-to-exclude: ${MCP_PATHS_TO_EXCLUDE}
       authorization:
         allowed-tenants: ${NAMESPACE}
       containerRegistry:

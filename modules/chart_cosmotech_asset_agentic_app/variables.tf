@@ -58,7 +58,19 @@ variable "tenant_recipe_modules" {
   type = list(string)
 }
 
+variable "cosmotech_run_api_route_suffix" {
+  type = string
+}
+
+variable "cosmotech_asset_data_layer_route_suffix" {
+  type = string
+}
+
 variable "cosmotech_asset_agentic_app_route_suffix" {
+  type = string
+}
+
+variable "cosmotech_business_webapp_route_suffix" {
   type = string
 }
 
@@ -66,6 +78,14 @@ variable "cosmotech_asset_agentic_app_route_suffix" {
 #   type = string
 # }
 
-variable "cosmotech_business_webapp_url" {
+# variable "cosmotech_business_webapp_url" {
+#   type = string
+# }
+
+variable "cosmotech_asset_agentic_app_foundry_name" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_subscription_id" {
   type = string
 }

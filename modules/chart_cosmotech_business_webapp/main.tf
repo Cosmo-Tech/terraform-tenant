@@ -19,16 +19,26 @@ locals {
     WORKSPACES_IDS_FILTER         = null
   }
 
-  global_configuration_api = var.asset_data_layer_enabled ? {
+  global_configuration_api = var.cosmotech_asset_data_layer_enabled ? {
     RUN_API_URL = local.run_api_url
     ADL_API_URL = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_asset_data_layer_route_suffix}"
     } : {
     DEFAULT_BASE_PATH = local.run_api_url
   }
 
+  global_configuration_asset_agentic_app = var.mcp_enabled ? {
+    COPILOT_URL_AGENTOS         = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}/agents/asset-copilot/runs"
+    COPILOT_URL_FOUNDRY         = "https://${var.cosmotech_asset_agentic_app_foundry_name}.services.ai.azure.com/api/projects/${var.cosmotech_asset_agentic_app_foundry_project_name}"
+    FOUNDRY_AGENT_NAME          = "# ${var.cosmotech_asset_agentic_app_foundry_agent_name}"
+    FOUNDRY_ENTRA_TENANT_ID     = var.cosmotech_asset_agentic_app_foundry_entra_tenant_id
+    FOUNDRY_ENTRA_CLIENT_ID     = var.cosmotech_asset_agentic_app_foundry_entra_client_id
+    FOUNDRY_ENTRA_REDIRECT_PATH = "foundry-auth.html"
+  } : null
+
   global_configuration = merge(
     local.global_configuration_common,
     local.global_configuration_api,
+    local.global_configuration_asset_agentic_app,
     var.extra_global_configuration,
   )
 

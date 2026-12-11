@@ -44,7 +44,6 @@ locals {
     SIMU_REGISTRY_USERNAME              = data.kubernetes_secret.registry.data["username"]
     SIMU_REGISTRY_PASSWORD              = data.kubernetes_secret.registry.data["password"]
     MCP_ENABLED                         = var.mcp_enabled
-    MCP_DASHBOARD_ENABLED               = var.mcp_dashboard_enabled
     MCP_PATHS_TO_EXCLUDE                = var.mcp_paths_to_exclude
     MCP_REQUIRED_APPROVAL               = var.mcp_required_approval
     API_COMPRESSION_RESPONSE_ENABLED    = var.api_compression_response_enabled
