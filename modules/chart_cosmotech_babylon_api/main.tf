@@ -8,12 +8,11 @@ locals {
     ALLOWED_GIT_HOSTS                = var.allowed_git_hosts
     WORKER_SECRET_NAME               = var.worker_secret_name
   }
-  chart_release_name = "${var.chart_release}-${var.namespace}"
 }
 
 resource "helm_release" "babylon_api" {
   namespace  = var.namespace
-  name       = local.chart_release_name
+  name       = var.chart_release
   repository = var.chart_repository
   chart      = var.chart_name
   version    = var.chart_tag
@@ -35,7 +34,7 @@ resource "helm_release" "babylon_api" {
 data "kubernetes_resources" "helm_release_secret" {
   api_version    = "v1"
   kind           = "Secret"
-  label_selector = "owner=helm,name=${local.chart_release_name}"
+  label_selector = "owner=helm,name=${var.chart_release}"
 }
 
 resource "terraform_data" "helm_release_trigger" {
@@ -52,7 +51,7 @@ data "kubernetes_resources" "services" {
   api_version    = "v1"
   kind           = "Service"
   namespace      = var.namespace
-  label_selector = "app.kubernetes.io/instance=${local.chart_release_name}"
+  label_selector = "app.kubernetes.io/instance=${var.chart_release}"
 
   depends_on = [
     helm_release.babylon_api,
