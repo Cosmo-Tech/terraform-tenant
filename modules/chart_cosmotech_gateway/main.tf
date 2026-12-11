@@ -33,7 +33,7 @@ locals {
   run_api_enabled           = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
   modeling_api_enabled      = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
   asset_data_layer_enabled  = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
-  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")  
+  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")
   babylon_api_enabled       = contains(var.tenant_recipe_modules, "chart_cosmotech_babylon_api")
   # business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
 
@@ -73,6 +73,7 @@ locals {
     },
   ] : []
 
+
   # Cosmo Tech Babylon API: API served under /<suffix>/**, prefix stripped before forwarding
   babylon_api_routes = local.babylon_api_enabled ? [
     {
@@ -88,6 +89,7 @@ locals {
       filters    = ["RewritePath=^/${var.namespace}/openapi/cosmotech-babylon-api$, /openapi.json"]
     },
   ] : []
+
 
   # Cosmo Tech Asset Data Layer API: API served under /<suffix>/**, service path /<namespace>/asset, OpenAPI contract at /openapi.json
   asset_data_layer_routes = local.asset_data_layer_enabled ? [

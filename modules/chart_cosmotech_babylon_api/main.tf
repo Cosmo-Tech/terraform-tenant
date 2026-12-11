@@ -18,7 +18,9 @@ resource "helm_release" "babylon_api" {
   chart      = var.chart_name
   version    = var.chart_tag
 
-  values = [local.chart_values]
+  values = [
+    local.chart_values
+  ]
 
   force_update  = true
   recreate_pods = true

@@ -51,7 +51,7 @@ variable "cosmotech_run_api_chart_name" { default = "cosmotech-api" }
 variable "cosmotech_run_api_chart_tag" { default = "5.5.0" }
 variable "cosmotech_run_api_image_name" { default = "cosmotech-api" }
 variable "cosmotech_run_api_image_tag" { default = "5.5.0" }
-variable "cosmotech_run_api_route_suffix" { default = "run-api" } ## Path segment under which the Run API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_run_api_route_suffix" { default = "run-api" }
 variable "mcp_enabled" { default = false }
 variable "mcp_paths_to_exclude" { default = "" }
 variable "mcp_required_approval" { default = true }
@@ -67,7 +67,7 @@ variable "cosmotech_modeling_api_chart_tag" { default = "0.8.0" }
 variable "cosmotech_modeling_api_image_name" { default = "cosmotech-modeling-api" }
 variable "cosmotech_modeling_api_image_tag" { default = "12.4.0" }
 variable "cosmotech_modeling_api_storage_size" { default = 8 }
-variable "cosmotech_modeling_api_route_suffix" { default = "mod-api" } ## Path segment under which the Modeling API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_modeling_api_route_suffix" { default = "mod-api" }
 
 
 ## Cosmo Tech Babylon API
@@ -76,7 +76,7 @@ variable "cosmotech_babylon_api_chart_tag" { default = "0.1.0" }
 variable "cosmotech_babylon_api_image_name" { default = "cosmotech-babylon-api" }
 variable "cosmotech_babylon_api_image_tag" { default = "5.5.7" }              ## This must be aligned with the Babylon release version. (see https://github.com/Cosmo-Tech/Babylon/releases)
 variable "cosmotech_babylon_api_allowed_git_hosts" { default = "github.com" } ## Comma-separated list of git hosts accepted in repository.url
-variable "cosmotech_babylon_api_route_suffix" { default = "bab-api" }         ## Path segment under which the Babylon API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_babylon_api_route_suffix" { default = "babylon-api" }
 
 # For now, the secret must be created manually using a GitHub PAT and its name must be set here.
 # This will be refactored once the GitHub App setup is complete.
@@ -89,7 +89,7 @@ variable "cosmotech_asset_data_layer_chart_tag" { default = "1.0.0" }
 variable "cosmotech_asset_data_layer_image_name" { default = "cosmotech-asset-data-layer" }
 variable "cosmotech_asset_data_layer_image_tag" { default = "1.0.0" }
 variable "cosmotech_asset_data_layer_storage_size" { default = 8 }
-variable "cosmotech_asset_data_layer_route_suffix" { default = "asset-api" } ## Path segment under which the Asset Data Layer API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_asset_data_layer_route_suffix" { default = "asset-api" }
 
 
 ## Cosmo Tech Asset Agentic App
