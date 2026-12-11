@@ -33,3 +33,8 @@ output "s3_secret_key_cosmotech_api_password" {
 output "s3_cosmotech_api_bucket" {
   value = local.s3_cosmotech_api_bucket
 }
+
+output "service_address" {
+  value = "${s3_host}:${local.s3_port}"
+}
+
