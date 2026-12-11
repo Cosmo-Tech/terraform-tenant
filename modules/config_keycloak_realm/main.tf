@@ -15,7 +15,7 @@ locals {
   cosmotech_superset = "cosmotech-client-superset"
   cosmotech_admin    = "cosmotech-client-admin"
   cosmotech_gateway  = "cosmotech-client-gateway"
-  cosmotech_webapp   = var.webapp_name != null ? "cosmotech-client-${var.webapp_name}" : null
+  cosmotech_webapp   = "cosmotech-client-business-webapp"
 
   access_type           = "CONFIDENTIAL"
   full_scope_allowed    = true

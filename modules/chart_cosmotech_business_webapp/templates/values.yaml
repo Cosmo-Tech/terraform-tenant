@@ -2,6 +2,7 @@ name: ${WEBAPP_NAME}
 
 ingress:
   enabled: true
+  # enabled: ${INGRESS_ENABLED}
 
 keycloak:
   realmUrl: ${KEYCLOAK_REALM_URL}
@@ -52,7 +53,7 @@ webapp:
     image:
       repository: ${REGISTRY}/${IMAGE_NAME_SERVER}
       tag: ${IMAGE_TAG_SERVER}
-      pullPolicy: Always
+      pullPolicy: IfNotPresent
       pullSecret: ${REGISTRY_AUTH_SECRET}
     nodeSelector:
       cosmotech.com/tier: services
@@ -66,7 +67,7 @@ webapp:
     image:
       repository: ${REGISTRY}/${IMAGE_NAME_FUNCTIONS}
       tag: ${IMAGE_TAG_FUNCTIONS}
-      pullPolicy: Always
+      pullPolicy: IfNotPresent
       pullSecret: ${REGISTRY_AUTH_SECRET}
     nodeSelector:
       cosmotech.com/tier: services

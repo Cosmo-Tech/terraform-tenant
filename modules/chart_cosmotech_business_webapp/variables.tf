@@ -19,25 +19,24 @@ variable "chart_tag" {
 }
 
 variable "webapp_name" {
-  description = "Webapp name, also used as Helm release name and URL path (/<namespace>/<webapp_name>)"
-  type        = string
+  type = string
 }
 
-variable "asset_data_layer_enabled" {
-  description = "Adds RUN_API_URL and ADL_API_URL to the webapp globalConfiguration"
-  type        = bool
-  default     = false
+variable "cosmotech_asset_data_layer_enabled" {
+  type = bool
+}
+
+variable "mcp_enabled" {
+  type = bool
 }
 
 variable "organization_id" {
-  type    = string
-  default = ""
+  type = string
 }
 
 variable "extra_global_configuration" {
-  description = "Additional/overriding keys for GlobalConfiguration.json"
-  type        = map(any)
-  default     = {}
+  type    = map(any)
+  default = {}
 }
 
 variable "registry" {
@@ -64,6 +63,10 @@ variable "image_tag_functions" {
   type = string
 }
 
+variable "image_prefix_product" {
+  type = string
+}
+
 variable "powerbi_tenant_id" {
   type    = string
   default = ""
@@ -83,5 +86,33 @@ variable "cosmotech_run_api_route_suffix" {
 }
 
 variable "cosmotech_asset_data_layer_route_suffix" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_route_suffix" {
+  type = string
+}
+
+variable "cosmotech_business_webapp_route_suffix" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_agent_name" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_project_name" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_name" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_entra_tenant_id" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_entra_client_id" {
   type = string
 }

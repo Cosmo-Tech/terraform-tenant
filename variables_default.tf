@@ -39,14 +39,20 @@ variable "redis_image_tag" { default = "8.6.3" }
 variable "redis_storage_size" { default = 16 }
 
 
+## Cosmo Tech Gateway
+variable "cosmotech_gateway_chart_name" { default = "cosmotech-gateway" }
+variable "cosmotech_gateway_chart_tag" { default = "0.1.0" }
+variable "cosmotech_gateway_image_name" { default = "cosmotech-gateway" }
+variable "cosmotech_gateway_image_tag" { default = "0.1.0" }
+
+
 ## Cosmo Tech Running API (Formerly "Cosmo Tech API")
 variable "cosmotech_run_api_chart_name" { default = "cosmotech-api" }
-variable "cosmotech_run_api_chart_tag" { default = "5.4.0" }
+variable "cosmotech_run_api_chart_tag" { default = "5.5.0" }
 variable "cosmotech_run_api_image_name" { default = "cosmotech-api" }
-variable "cosmotech_run_api_image_tag" { default = "5.4.0" }
-variable "cosmotech_run_api_route_suffix" { default = "run-api" } ## Path segment under which the Run API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_run_api_image_tag" { default = "5.5.0" }
+variable "cosmotech_run_api_route_suffix" { default = "run-api" }
 variable "mcp_enabled" { default = false }
-variable "mcp_dashboard_enabled" { default = false }
 variable "mcp_paths_to_exclude" { default = "" }
 variable "mcp_required_approval" { default = true }
 variable "api_compression_response_enabled" { default = true }
@@ -55,20 +61,26 @@ variable "api_compression_response_mime_types" { default = "application/octet-st
 variable "api_security_debug" { default = false }
 
 
-## Cosmo Tech Gateway
-variable "cosmotech_gateway_chart_name" { default = "cosmotech-gateway" }
-variable "cosmotech_gateway_chart_tag" { default = "0.1.0" }
-variable "cosmotech_gateway_image_name" { default = "cosmotech-gateway" }
-variable "cosmotech_gateway_image_tag" { default = "0.1.0" }
-
-
 ## Cosmo Tech Modeling API
 variable "cosmotech_modeling_api_chart_name" { default = "cosmotech-modeling-api" }
 variable "cosmotech_modeling_api_chart_tag" { default = "0.8.0" }
 variable "cosmotech_modeling_api_image_name" { default = "cosmotech-modeling-api" }
 variable "cosmotech_modeling_api_image_tag" { default = "12.4.0" }
 variable "cosmotech_modeling_api_storage_size" { default = 8 }
-variable "cosmotech_modeling_api_route_suffix" { default = "mod-api" } ## Path segment under which the Modeling API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_modeling_api_route_suffix" { default = "mod-api" }
+
+
+## Cosmo Tech Babylon API
+variable "cosmotech_babylon_api_chart_name" { default = "cosmotech-babylon-api" }
+variable "cosmotech_babylon_api_chart_tag" { default = "0.1.0" }
+variable "cosmotech_babylon_api_image_name" { default = "cosmotech-babylon-api" }
+variable "cosmotech_babylon_api_image_tag" { default = "5.5.7" }              ## This must be aligned with the Babylon release version. (see https://github.com/Cosmo-Tech/Babylon/releases)
+variable "cosmotech_babylon_api_allowed_git_hosts" { default = "github.com" } ## Comma-separated list of git hosts accepted in repository.url
+variable "cosmotech_babylon_api_route_suffix" { default = "babylon-api" }
+
+# For now, the secret must be created manually using a GitHub PAT and its name must be set here.
+# This will be refactored once the GitHub App setup is complete.
+variable "cosmotech_babylon_api_worker_secret_name" { default = "" }
 
 
 ## Cosmo Tech Asset Data Layer
@@ -77,7 +89,24 @@ variable "cosmotech_asset_data_layer_chart_tag" { default = "1.0.0" }
 variable "cosmotech_asset_data_layer_image_name" { default = "cosmotech-asset-data-layer" }
 variable "cosmotech_asset_data_layer_image_tag" { default = "1.0.0" }
 variable "cosmotech_asset_data_layer_storage_size" { default = 8 }
-variable "cosmotech_asset_data_layer_route_suffix" { default = "asset-api" } ## Path segment under which the Asset Data Layer API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+variable "cosmotech_asset_data_layer_route_suffix" { default = "asset-api" }
+
+
+## Cosmo Tech Asset Agentic App
+variable "cosmotech_asset_agentic_app_chart_name" { default = "cosmotech-asset-agentic-app" }
+variable "cosmotech_asset_agentic_app_chart_tag" { default = "0.2.0" }
+variable "cosmotech_asset_agentic_app_image_name" { default = "cosmotech-asset-agentic-app" }
+variable "cosmotech_asset_agentic_app_image_tag" { default = "0.3.1" }
+variable "cosmotech_asset_agentic_app_storage_size" { default = 8 }
+variable "cosmotech_asset_agentic_app_route_suffix" { default = "asset-agent" }
+
+
+variable "cosmotech_asset_agentic_app_foundry_agent_name" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_project_name" { default = "csm-llm-agentic-asset" }
+variable "cosmotech_asset_agentic_app_foundry_name" { default = "csm-llm-copilot-fc" }
+variable "cosmotech_asset_agentic_app_foundry_subscription_id" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_entra_tenant_id" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_entra_client_id" { default = "changeme" }
 
 
 ## Cosmo Tech Asset Investment Planning API
@@ -96,16 +125,26 @@ variable "cosmotech_asset_investment_planning_webapp_image_tag" { default = "1.0
 
 
 ## Cosmo Tech Business Webapp
-variable "cosmotech_business_webapp_name" { default = "business" }
-variable "cosmotech_business_webapp_organization_id" { default = "" }
-variable "cosmotech_business_webapp_extra_global_configuration" { default = {} }
+variable "cosmotech_business_webapp_name" { default = "cosmotech-business-webapp" }
+variable "cosmotech_business_webapp_route_suffix" { default = "webapp" }
 variable "cosmotech_business_webapp_chart_name" { default = "cosmotech-business-webapp" }
 variable "cosmotech_business_webapp_chart_tag" { default = "0.4.0" }
-variable "cosmotech_business_webapp_image_name_server" { default = "cosmotech-business-webapp-server" }
-variable "cosmotech_business_webapp_image_tag_server" { default = "v7.6.2-vanilla" }
-variable "cosmotech_business_webapp_image_name_functions" { default = "cosmotech-business-webapp-functions" }
-variable "cosmotech_business_webapp_image_tag_functions" { default = "v7.6.2-vanilla" }
+# variable "cosmotech_business_webapp_organization_id" { default = "" }
+variable "cosmotech_business_webapp_extra_global_configuration" { default = {} }
+
+## Webapp generic
+variable "cosmotech_business_webapp_generic_image_name_server" { default = "cosmotech-business-webapp-server" }
+variable "cosmotech_business_webapp_generic_image_tag_server" { default = "v7.6.2-vanilla" }
+variable "cosmotech_business_webapp_generic_image_name_functions" { default = "cosmotech-business-webapp-functions" }
+variable "cosmotech_business_webapp_generic_image_tag_functions" { default = "v7.6.2-vanilla" }
 variable "powerbi_app_deploy" { default = false } ## Azure only
+
+## Webapp Asset
+variable "cosmotech_business_webapp_asset_image_name_server" { default = "cosmotech-asset-data-layer-webapp" }
+variable "cosmotech_business_webapp_asset_image_tag_server" { default = "v1.0.0" }
+variable "cosmotech_business_webapp_asset_image_name_functions" { default = "cosmotech-asset-data-layer-functions" }
+variable "cosmotech_business_webapp_asset_image_tag_functions" { default = "v1.0.0" }
+
 
 
 ## Global

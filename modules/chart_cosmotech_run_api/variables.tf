@@ -114,10 +114,6 @@ variable "mcp_enabled" {
   type = bool
 }
 
-variable "mcp_dashboard_enabled" {
-  type = bool
-}
-
 variable "mcp_required_approval" {
   type = bool
 }
@@ -147,4 +143,8 @@ variable "api_security_debug" {
 
 variable "tenant_recipe_modules" {
   type = list(string)
+}
+
+variable "cosmotech_run_api_route_suffix" {
+  type = string
 }
