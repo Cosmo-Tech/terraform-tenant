@@ -251,8 +251,8 @@ module "chart_cosmotech_run_api" {
   count  = contains(local.tenant_recipe_modules, "chart_cosmotech_run_api") ? 1 : 0
   source = "./modules/chart_cosmotech_run_api"
 
-  namespace = local.tenant_namespace
-
+  namespace            = local.tenant_namespace
+  base_url             = "https://${local.cluster_domain}/${namespace}"
   registry             = var.registry
   registry_auth_secret = var.registry_auth_secret
 
@@ -292,12 +292,14 @@ module "chart_cosmotech_run_api" {
   database_password              = var.use_external_postgresql == true ? var.external_postgresql_password : try(one(module.postgresql_cnpg_cluster[*].database_password), null)
   database_name                  = var.use_external_postgresql == true ? local.tenant_namespace : local.internal_postgresql_database
 
-  s3_host                = try(one(module.chart_seaweedfs[*].s3_host), null)
-  s3_port                = try(one(module.chart_seaweedfs[*].s3_port), null)
-  s3_bucket              = try(one(module.chart_seaweedfs[*].s3_cosmotech_api_bucket), null)
-  s3_secret              = try(one(module.chart_seaweedfs[*].s3_secret), null)
-  s3_secret_key_username = try(one(module.chart_seaweedfs[*].s3_secret_key_cosmotech_api_username), null)
-  s3_secret_key_password = try(one(module.chart_seaweedfs[*].s3_secret_key_cosmotech_api_password), null)
+  s3_host                      = try(one(module.chart_seaweedfs[*].s3_host), null)
+  s3_port                      = try(one(module.chart_seaweedfs[*].s3_port), null)
+  s3_bucket                    = try(one(module.chart_seaweedfs[*].s3_cosmotech_api_bucket), null)
+  s3_presigned_url_suffix      = var.s3_presigned_url_suffix
+  s3_presigned_url_ttl_minutes = var.s3_presigned_url_ttl_minutes
+  s3_secret                    = try(one(module.chart_seaweedfs[*].s3_secret), null)
+  s3_secret_key_username       = try(one(module.chart_seaweedfs[*].s3_secret_key_cosmotech_api_username), null)
+  s3_secret_key_password       = try(one(module.chart_seaweedfs[*].s3_secret_key_cosmotech_api_password), null)
 
   tenant_recipe_modules = local.tenant_recipe_modules
 
@@ -350,8 +352,13 @@ module "chart_cosmotech_gateway" {
   cosmotech_asset_data_layer_service_address = try(one(module.chart_cosmotech_asset_data_layer[*].service_address), null)
   cosmotech_asset_data_layer_route_suffix    = var.cosmotech_asset_data_layer_route_suffix
 
+  seaweedfs_service_address            = try(one(module.chart_seaweedfs[*].service_address), null)
+  seaweedfs_service_route_suffix       = var.s3_presigned_url_suffix
+  seaweedfs_service_output_bucket_name = try(one(module.chart_seaweedfs[*].s3_cosmotech_api_bucket), null)
+
   depends_on = [
     time_sleep.timer,
+    module.chart_seaweedfs,
     module.chart_cosmotech_run_api,
     module.chart_cosmotech_modeling_api,
     module.chart_cosmotech_asset_data_layer,

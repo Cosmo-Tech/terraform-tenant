@@ -1,3 +1,7 @@
+variable "base_url" {
+  type = string
+}
+
 variable "namespace" {
   type = string
 }
@@ -91,6 +95,14 @@ variable "s3_secret_key_password" {
 }
 
 variable "keycloak_api_client_id" {
+  type = string
+}
+
+variable "s3_presigned_url_ttl_minutes" {
+  type = string
+}
+
+variable "s3_presigned_url_suffix" {
   type = string
 }
 
