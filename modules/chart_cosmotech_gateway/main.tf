@@ -33,7 +33,8 @@ locals {
   run_api_enabled           = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
   modeling_api_enabled      = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
   asset_data_layer_enabled  = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
-  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")
+  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")  
+  babylon_api_enabled       = contains(var.tenant_recipe_modules, "chart_cosmotech_babylon_api")
   # business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
 
 
@@ -72,6 +73,21 @@ locals {
     },
   ] : []
 
+  # Cosmo Tech Babylon API: API served under /<suffix>/**, prefix stripped before forwarding
+  babylon_api_routes = local.babylon_api_enabled ? [
+    {
+      id         = "cosmotech-babylon-api"
+      uri        = "http://${var.cosmotech_babylon_api_service_address}"
+      predicates = ["Path=/${var.cosmotech_babylon_api_route_suffix}/**"]
+      filters    = ["StripPrefix=2"]
+    },
+    {
+      id         = "cosmotech-babylon-api-openapi"
+      uri        = "http://${var.cosmotech_babylon_api_service_address}"
+      predicates = ["Path=/openapi/cosmotech-babylon-api"]
+      filters    = ["RewritePath=^/${var.namespace}/openapi/cosmotech-babylon-api$, /openapi.json"]
+    },
+  ] : []
 
   # Cosmo Tech Asset Data Layer API: API served under /<suffix>/**, service path /<namespace>/asset, OpenAPI contract at /openapi.json
   asset_data_layer_routes = local.asset_data_layer_enabled ? [
@@ -123,12 +139,14 @@ locals {
     local.modeling_api_routes,
     local.asset_data_layer_routes,
     local.asset_agentic_app_routes,
+    local.babylon_api_routes,
     # local.business_webapp_routes,
   )
 
   gateway_openapi_server_urls = merge(
     local.run_api_enabled ? { "[/openapi/cosmotech-run-api]" = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}" } : {},
     local.modeling_api_enabled ? { "[/openapi/cosmotech-modeling-api]" = "/${var.namespace}/${var.cosmotech_modeling_api_route_suffix}" } : {},
+    local.babylon_api_enabled ? { "[/openapi/cosmotech-babylon-api]" = "/${var.namespace}/${var.cosmotech_babylon_api_route_suffix}" } : {},
     local.asset_data_layer_enabled ? { "[/openapi/cosmotech-asset-data-layer]" = "/${var.namespace}/${var.cosmotech_asset_data_layer_route_suffix}" } : {},
     local.asset_agentic_app_enabled ? { "[/openapi/cosmotech-asset-agentic-app]" = "/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}" } : {},
   )
@@ -137,6 +155,7 @@ locals {
     [{ name = "cosmotech-gateway", url = "/v3/api-docs" }],
     local.run_api_enabled ? [{ name = "cosmotech-run-api", url = "/openapi/cosmotech-run-api" }] : [],
     local.modeling_api_enabled ? [{ name = "cosmotech-modeling-api", url = "/openapi/cosmotech-modeling-api" }] : [],
+    local.babylon_api_enabled ? [{ name = "cosmotech-babylon-api", url = "/openapi/cosmotech-babylon-api" }] : [],
     local.asset_data_layer_enabled ? [{ name = "cosmotech-asset-data-layer", url = "/openapi/cosmotech-asset-data-layer" }] : [],
     local.asset_agentic_app_enabled ? [{ name = "cosmotech-asset-agentic-app", url = "/openapi/cosmotech-asset-agentic-app" }] : [],
   )

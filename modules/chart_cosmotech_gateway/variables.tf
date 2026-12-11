@@ -66,6 +66,16 @@ variable "cosmotech_modeling_api_route_suffix" {
   type        = string
 }
 
+variable "cosmotech_babylon_api_service_address" {
+  description = "Formatted: \"<host>:<port>\""
+  type        = string
+}
+
+variable "cosmotech_babylon_api_route_suffix" {
+  description = "Gateway path segment under which the Babylon API is exposed"
+  type        = string
+}
+
 variable "cosmotech_asset_data_layer_service_address" {
   description = "Formatted: \"<host>:<port>/<path>\""
   type        = string

@@ -70,6 +70,19 @@ variable "cosmotech_modeling_api_storage_size" { default = 8 }
 variable "cosmotech_modeling_api_route_suffix" { default = "mod-api" } ## Path segment under which the Modeling API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
 
 
+## Cosmo Tech Babylon API
+variable "cosmotech_babylon_api_chart_name" { default = "cosmotech-babylon-api" }
+variable "cosmotech_babylon_api_chart_tag" { default = "0.1.0" }
+variable "cosmotech_babylon_api_image_name" { default = "cosmotech-babylon-api" }
+variable "cosmotech_babylon_api_image_tag" { default = "5.5.7" }              ## This must be aligned with the Babylon release version. (see https://github.com/Cosmo-Tech/Babylon/releases)
+variable "cosmotech_babylon_api_allowed_git_hosts" { default = "github.com" } ## Comma-separated list of git hosts accepted in repository.url
+variable "cosmotech_babylon_api_route_suffix" { default = "bab-api" }         ## Path segment under which the Babylon API is exposed (https://<cluster_domain>/<namespace>/<suffix>)
+
+# For now, the secret must be created manually using a GitHub PAT and its name must be set here.
+# This will be refactored once the GitHub App setup is complete.
+variable "cosmotech_babylon_api_worker_secret_name" { default = "" }
+
+
 ## Cosmo Tech Asset Data Layer
 variable "cosmotech_asset_data_layer_chart_name" { default = "cosmotech-asset-data-layer-api" }
 variable "cosmotech_asset_data_layer_chart_tag" { default = "1.0.0" }

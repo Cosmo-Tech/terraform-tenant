@@ -290,6 +290,9 @@ module "chart_cosmotech_gateway" {
   cosmotech_asset_agentic_app_service_address = try(one(module.chart_cosmotech_asset_agentic_app[*].service_address), null)
   cosmotech_asset_agentic_app_route_suffix    = var.cosmotech_asset_agentic_app_route_suffix
 
+  cosmotech_babylon_api_service_address = try(one(module.chart_cosmotech_babylon_api[*].service_address), null)
+  cosmotech_babylon_api_route_suffix    = var.cosmotech_babylon_api_route_suffix
+
   # cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
   # cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
 
@@ -300,6 +303,7 @@ module "chart_cosmotech_gateway" {
     module.chart_cosmotech_modeling_api,
     module.chart_cosmotech_asset_data_layer,
     module.chart_cosmotech_asset_agentic_app,
+    module.chart_cosmotech_babylon_api,
     module.config_keycloak_realm,
   ]
 }
@@ -380,7 +384,6 @@ module "chart_cosmotech_run_api" {
   ]
 }
 
-
 module "chart_cosmotech_modeling_api" {
   count  = contains(local.tenant_recipe_modules, "chart_cosmotech_modeling_api") ? 1 : 0
   source = "./modules/chart_cosmotech_modeling_api"
@@ -413,6 +416,33 @@ module "chart_cosmotech_modeling_api" {
     time_sleep.timer,
     module.chart_argo_workflows,
     module.chart_seaweedfs,
+  ]
+}
+
+
+module "chart_cosmotech_babylon_api" {
+  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_babylon_api") ? 1 : 0
+  source = "./modules/chart_cosmotech_babylon_api"
+
+  namespace = local.tenant_namespace
+
+  registry             = var.registry
+  registry_auth_secret = var.registry_auth_secret
+
+  chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
+  chart_name       = var.cosmotech_babylon_api_chart_name
+  chart_tag        = var.cosmotech_babylon_api_chart_tag
+  chart_release    = "cosmotech-babylon-api"
+
+  cosmotech_babylon_api_image_name = "${var.image_prefix_product}${var.cosmotech_babylon_api_image_name}"
+  cosmotech_babylon_api_image_tag  = var.cosmotech_babylon_api_image_tag
+
+  allowed_git_hosts  = var.cosmotech_babylon_api_allowed_git_hosts
+  worker_secret_name = var.cosmotech_babylon_api_worker_secret_name
+
+  depends_on = [
+    time_sleep.timer,
+    module.chart_cosmotech_run_api
   ]
 }
 
