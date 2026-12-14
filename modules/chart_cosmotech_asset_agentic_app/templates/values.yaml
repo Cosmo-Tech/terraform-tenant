@@ -1,6 +1,7 @@
 config:
   AGENT_DEBUG: "false"
 
+  MCP_URL: https://${CLUSTER_DOMAIN}/${NAMESPACE}/${COSMOTECH_RUN_API_ROUTE_SUFFIX}/mcp
   ASSET_DATA_LAYER_MCP_URL: https://${CLUSTER_DOMAIN}/${NAMESPACE}/${COSMOTECH_ASSET_DATA_LAYER_ROUTE_SUFFIX}/mcp
 
   AZURE_EMBEDDING_DEPLOYMENT: text-embedding-3-large
@@ -18,8 +19,6 @@ config:
   KEYCLOAK_ISSUER: https://${CLUSTER_DOMAIN}/keycloak/realms/${NAMESPACE}
   KEYCLOAK_MCP_AUDIENCE: account
   KEYCLOAK_SCOPE: openid mcp
-
-  MCP_URL: https://${CLUSTER_DOMAIN}/${NAMESPACE}/${COSMOTECH_RUN_API_ROUTE_SUFFIX}/mcp
 
 image:
   pullPolicy: IfNotPresent
@@ -45,6 +44,6 @@ persistence:
 replicaCount: 1
 
 secrets:
-  existingSecret: ${AGENTIC_SECRET}
+  existingSecret: ${AGENT_SECRET}
   azureOpenaiApiKeyKey: AZURE_OPENAI_API_KEY
   keycloakClientSecretKey: KEYCLOAK_CLIENT_SECRET

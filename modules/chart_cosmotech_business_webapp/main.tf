@@ -26,8 +26,11 @@ locals {
     DEFAULT_BASE_PATH = local.run_api_url
   }
 
-  global_configuration_asset_agentic_app = var.mcp_enabled ? {
-    COPILOT_URL_AGENTOS         = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}/agents/asset-copilot/runs"
+  global_configuration_asset_agentic_app_agno = var.mcp_enabled ? {
+    COPILOT_URL_AGENTOS = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}/agents/asset-copilot/runs"
+  } : null
+
+  global_configuration_asset_agentic_app_foundry = var.mcp_enabled && var.cosmotech_asset_agentic_app_foundry_enabled ? {
     COPILOT_URL_FOUNDRY         = "https://${var.cosmotech_asset_agentic_app_foundry_name}.services.ai.azure.com/api/projects/${var.cosmotech_asset_agentic_app_foundry_project_name}"
     FOUNDRY_AGENT_NAME          = "# ${var.cosmotech_asset_agentic_app_foundry_agent_name}"
     FOUNDRY_ENTRA_TENANT_ID     = var.cosmotech_asset_agentic_app_foundry_entra_tenant_id
@@ -38,7 +41,8 @@ locals {
   global_configuration = merge(
     local.global_configuration_common,
     local.global_configuration_api,
-    local.global_configuration_asset_agentic_app,
+    local.global_configuration_asset_agentic_app_agno,
+    local.global_configuration_asset_agentic_app_foundry,
     var.extra_global_configuration,
   )
 

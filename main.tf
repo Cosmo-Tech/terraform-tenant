@@ -92,7 +92,7 @@ module "config_keycloak_realm" {
   # Webapp Keycloak client only when the recipe deploys the business webapp
   webapp_name = contains(local.tenant_recipe_modules, "chart_cosmotech_business_webapp") ? var.cosmotech_business_webapp_name : null
 
-  mcp_enabled = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") ? contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") : var.mcp_enabled
+  mcp_enabled = var.mcp_enabled
 }
 
 
@@ -289,6 +289,7 @@ module "chart_cosmotech_gateway" {
   seaweedfs_service_route_suffix       = var.s3_presigned_url_suffix
   seaweedfs_service_output_bucket_name = try(one(module.chart_seaweedfs[*].s3_cosmotech_api_bucket), null)
 
+  mcp_enabled = var.mcp_enabled
 
   depends_on = [
     time_sleep.timer,
@@ -319,7 +320,7 @@ module "chart_cosmotech_run_api" {
 
   # mcp_enabled                         = var.mcp_enabled
   # mcp_dashboard_enabled               = var.mcp_dashboard_enabled
-  mcp_enabled                         = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") ? contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") : var.mcp_enabled
+  mcp_enabled                         = var.mcp_enabled
   mcp_paths_to_exclude                = var.mcp_paths_to_exclude
   mcp_required_approval               = var.mcp_required_approval
   api_compression_response_enabled    = var.api_compression_response_enabled
@@ -378,6 +379,7 @@ module "chart_cosmotech_run_api" {
     module.config_keycloak_realm,
   ]
 }
+
 
 module "chart_cosmotech_modeling_api" {
   count  = contains(local.tenant_recipe_modules, "chart_cosmotech_modeling_api") ? 1 : 0
@@ -506,7 +508,7 @@ module "chart_cosmotech_asset_data_layer" {
 
 
 module "chart_cosmotech_asset_agentic_app" {
-  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") ? 1 : 0
+  count  = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") && var.mcp_enabled ? 1 : 0
   source = "./modules/chart_cosmotech_asset_agentic_app"
 
   namespace = local.tenant_namespace
@@ -532,25 +534,19 @@ module "chart_cosmotech_asset_agentic_app" {
 
   keycloak_client_id = try(one(module.config_keycloak_realm[*].keycloak_webapp_client_id), null)
 
-  # cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
-  # cosmotech_run_api_client_id       = try(one(module.config_keycloak_realm[*].keycloak_api_client_id), null)
-  # cosmotech_run_api_client_secret   = try(one(module.config_keycloak_realm[*].keycloak_api_client_secret), null)
-
-  # cosmotech_asset_agentic_app_route_suffix = var.cosmotech_asset_agentic_app_route_suffix
-
-  # cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
-  # cosmotech_business_webapp_service_address = "cosmotech-business-webapp-server.${local.tenant_namespace}.svc.cluster.local:80"
-
-  # cosmotech_business_webapp_url = "https://${local.cluster_domain}/${local.tenant_namespace}/${var.cosmotech_business_webapp_route_suffix}"
-
-
   cosmotech_asset_agentic_app_route_suffix = var.cosmotech_asset_agentic_app_route_suffix
   cosmotech_run_api_route_suffix           = var.cosmotech_run_api_route_suffix
   cosmotech_asset_data_layer_route_suffix  = var.cosmotech_asset_data_layer_route_suffix
   cosmotech_business_webapp_route_suffix   = var.cosmotech_business_webapp_route_suffix
 
-  cosmotech_asset_agentic_app_foundry_name            = var.cosmotech_asset_agentic_app_foundry_name
+  mcp_enabled                                         = var.mcp_enabled
+  cosmotech_asset_agentic_app_foundry_enabled         = var.cosmotech_asset_agentic_app_foundry_enabled
   cosmotech_asset_agentic_app_foundry_subscription_id = var.cosmotech_asset_agentic_app_foundry_subscription_id
+  # cosmotech_asset_agentic_app_foundry_entra_tenant_id = var.cosmotech_asset_agentic_app_foundry_entra_tenant_id
+  # cosmotech_asset_agentic_app_foundry_entra_client_id = var.cosmotech_asset_agentic_app_foundry_entra_client_id
+  cosmotech_asset_agentic_app_foundry_name = var.cosmotech_asset_agentic_app_foundry_name
+  # cosmotech_asset_agentic_app_foundry_project_name    = var.cosmotech_asset_agentic_app_foundry_project_name
+  # cosmotech_asset_agentic_app_foundry_agent_name      = var.cosmotech_asset_agentic_app_foundry_agent_name
 
   depends_on = [
     time_sleep.timer,
@@ -612,12 +608,14 @@ module "chart_cosmotech_business_webapp" {
 
   cosmotech_asset_data_layer_enabled = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
 
-  mcp_enabled                                         = contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") ? contains(local.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") : var.mcp_enabled
-  cosmotech_asset_agentic_app_foundry_agent_name      = var.cosmotech_asset_agentic_app_foundry_agent_name
-  cosmotech_asset_agentic_app_foundry_name            = var.cosmotech_asset_agentic_app_foundry_name
-  cosmotech_asset_agentic_app_foundry_project_name    = var.cosmotech_asset_agentic_app_foundry_project_name
+  mcp_enabled                                 = var.mcp_enabled
+  cosmotech_asset_agentic_app_foundry_enabled = var.cosmotech_asset_agentic_app_foundry_enabled
+  # cosmotech_asset_agentic_app_foundry_subscription_id = var.cosmotech_asset_agentic_app_foundry_subscription_id
   cosmotech_asset_agentic_app_foundry_entra_tenant_id = var.cosmotech_asset_agentic_app_foundry_entra_tenant_id
   cosmotech_asset_agentic_app_foundry_entra_client_id = var.cosmotech_asset_agentic_app_foundry_entra_client_id
+  cosmotech_asset_agentic_app_foundry_name            = var.cosmotech_asset_agentic_app_foundry_name
+  cosmotech_asset_agentic_app_foundry_project_name    = var.cosmotech_asset_agentic_app_foundry_project_name
+  cosmotech_asset_agentic_app_foundry_agent_name      = var.cosmotech_asset_agentic_app_foundry_agent_name
 
   extra_global_configuration = var.cosmotech_business_webapp_extra_global_configuration
 

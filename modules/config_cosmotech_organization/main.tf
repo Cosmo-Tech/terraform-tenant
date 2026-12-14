@@ -1,38 +1,42 @@
 terraform {
   required_providers {
-    kubectl = {
-      source = "alekc/kubectl"
-    }
-    postgresql = {
-      source = "cyrilgdn/postgresql"
-    }
     http = {
       source = "hashicorp/http"
     }
   }
 }
 
-
 locals {
   keycloak_token_endpoint = "https://${var.cluster_domain}/keycloak/realms/${var.namespace}/protocol/openid-connect/token"
   keycloak_access_token   = jsondecode(data.http.keycloak_admin_token.response_body).access_token
 
-  raw_organizations_response = jsondecode(data.http.list_organizations.response_body)
-  existing_organizations = try(
-    local.raw_organizations_response.data,
-    local.raw_organizations_response.items,
-    local.raw_organizations_response
-  )
+  api_headers = {
+    "Accept"        = "application/json"
+    "Authorization" = "Bearer ${local.keycloak_access_token}"
+  }
 
-  # Get 1rst existing organization, or use the one created in POST
-  found_cosmotech_organization = (
-    length(local.existing_organizations) > 0
-    ? local.existing_organizations[0]
-    : jsondecode(data.http.create_organization.response_body)
+  default_organization = {
+    name = "default"
+    security = {
+      default           = "none"
+      accessControlList = []
+    }
+  }
+
+  organizations_response = jsondecode(data.http.list_organizations.response_body)
+  existing_organizations = try(
+    local.organizations_response.data,
+    local.organizations_response.items,
+    local.organizations_response
+  )
+  organization_exists = length(local.existing_organizations) > 0
+
+  organization_id = (
+    local.organization_exists
+    ? local.existing_organizations[0].id
+    : try(jsondecode(data.http.create_organization.response_body).id, null)
   )
 }
-
-
 
 # 1. Keycloak Bearer Token
 data "http" "keycloak_admin_token" {
@@ -40,14 +44,14 @@ data "http" "keycloak_admin_token" {
   method = "POST"
 
   request_headers = {
-    "Content-Type" = "application/x-www-form-urlencoded"
     "Accept"       = "application/json"
+    "Content-Type" = "application/x-www-form-urlencoded"
   }
 
   request_body = join("&", [
     "grant_type=client_credentials",
     "client_id=${urlencode(var.keycloak_babylon_client_id)}",
-    "client_secret=${urlencode(var.keycloak_babylon_client_secret)}"
+    "client_secret=${urlencode(var.keycloak_babylon_client_secret)}",
   ])
 
   retry {
@@ -64,26 +68,17 @@ data "http" "keycloak_admin_token" {
   }
 }
 
-
-# 2. Get existing organizations
+# 2. List existing organizations
 data "http" "list_organizations" {
-  url    = var.cosmotech_run_api_url
-  method = "GET"
-
-  request_headers = {
-    "Accept"        = "application/json"
-    "Authorization" = "Bearer ${local.keycloak_access_token}"
-  }
+  url             = var.cosmotech_run_api_url
+  method          = "GET"
+  request_headers = local.api_headers
 
   retry {
     attempts     = 10
     min_delay_ms = 3000
     max_delay_ms = 15000
   }
-
-  depends_on = [
-    data.http.keycloak_admin_token,
-  ]
 
   lifecycle {
     postcondition {
@@ -93,24 +88,16 @@ data "http" "list_organizations" {
   }
 }
 
-# 3. Create an organization if no organization found
+# 3. Create the default organization only if none exists.
 data "http" "create_organization" {
   url    = var.cosmotech_run_api_url
-  method = "POST"
+  method = local.organization_exists ? "GET" : "POST"
 
-  request_headers = {
-    "Accept"        = "*/*"
-    "Authorization" = "Bearer ${local.keycloak_access_token}"
-    "Content-Type"  = "application/json"
-  }
-
-  request_body = jsonencode({
-    name = "default"
-    security = {
-      default           = "none"
-      accessControlList = []
-    }
+  request_headers = merge(local.api_headers, {
+    "Content-Type" = "application/json"
   })
+
+  request_body = local.organization_exists ? null : jsonencode(local.default_organization)
 
   retry {
     attempts     = 5
@@ -118,14 +105,10 @@ data "http" "create_organization" {
     max_delay_ms = 10000
   }
 
-  depends_on = [
-    data.http.list_organizations,
-  ]
-
   lifecycle {
     postcondition {
       condition     = contains([200, 201, 409], self.status_code)
-      error_message = "Error while reading initial organization (${self.status_code}) : ${self.response_body}"
+      error_message = "Error on reading initial organization on ${var.cosmotech_run_api_url} (${self.status_code}) : ${self.response_body}"
     }
   }
 }
