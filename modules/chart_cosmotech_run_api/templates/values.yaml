@@ -5,9 +5,8 @@ api:
   version: ${VERSION}
   multiTenant: true
   serviceMonitor:
-    name: "${NAME}-${NAMESPACE}"
     enabled: true
-    namespace: ${NAMESPACE_MONITORING}
+    name: ${NAME}
   tlsTruststore:
     enabled: false
   compression:

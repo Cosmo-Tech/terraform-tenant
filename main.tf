@@ -310,8 +310,7 @@ module "chart_cosmotech_run_api" {
   chart_repository = "oci://${var.registry}/${var.chart_prefix_product}"
   chart_name       = var.cosmotech_run_api_chart_name
   chart_tag        = var.cosmotech_run_api_chart_tag
-  chart_release    = "cosmotech-run-api-${local.tenant_namespace}"
-  # chart_release  = "cosmotech-run-api"
+  chart_release    = "cosmotech-run-api"
 
   # mcp_enabled                         = var.mcp_enabled
   # mcp_dashboard_enabled               = var.mcp_dashboard_enabled
@@ -449,7 +448,6 @@ module "chart_cosmotech_asset_data_layer" {
   chart_name       = var.cosmotech_asset_data_layer_chart_name
   chart_tag        = var.cosmotech_asset_data_layer_chart_tag
   chart_release    = "cosmotech-asset-data-layer"
-  # chart_release = "cosmotech-adl"
 
   tenant_recipe_modules = local.tenant_recipe_modules
 

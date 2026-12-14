@@ -21,7 +21,6 @@ locals {
     NAME                                = var.chart_release
     VERSION                             = var.cosmotech_run_api_route_suffix
     CLUSTER_DOMAIN                      = var.cluster_domain
-    NAMESPACE_MONITORING                = "monitoring"
     KEYCLOAK_API_CLIENT_ID              = var.keycloak_api_client_id
     KEYCLOAK_API_CLIENT_SECRET          = var.keycloak_api_client_secret
     KEYCLOAK_ADMIN_CLIENT_ID            = var.keycloak_admin_client_id
