@@ -308,7 +308,7 @@ module "chart_cosmotech_run_api" {
   source = "./modules/chart_cosmotech_run_api"
 
   namespace            = local.tenant_namespace
-  base_url             = "https://${local.cluster_domain}/${namespace}"
+  base_url             = "https://${local.cluster_domain}/${local.tenant_namespace}"
   registry             = var.registry
   registry_auth_secret = var.registry_auth_secret
 
