@@ -97,11 +97,19 @@ variable "cosmotech_business_webapp_route_suffix" {
   type = string
 }
 
-variable "cosmotech_asset_agentic_app_foundry_agent_name" {
+variable "cosmotech_asset_agentic_app_foundry_enabled" {
   type = string
 }
 
-variable "cosmotech_asset_agentic_app_foundry_project_name" {
+# variable "cosmotech_asset_agentic_app_foundry_subscription_id" {
+#   type = string
+# }
+
+variable "cosmotech_asset_agentic_app_foundry_entra_tenant_id" {
+  type = string
+}
+
+variable "cosmotech_asset_agentic_app_foundry_entra_client_id" {
   type = string
 }
 
@@ -109,10 +117,10 @@ variable "cosmotech_asset_agentic_app_foundry_name" {
   type = string
 }
 
-variable "cosmotech_asset_agentic_app_foundry_entra_tenant_id" {
+variable "cosmotech_asset_agentic_app_foundry_project_name" {
   type = string
 }
 
-variable "cosmotech_asset_agentic_app_foundry_entra_client_id" {
+variable "cosmotech_asset_agentic_app_foundry_agent_name" {
   type = string
 }

@@ -15,6 +15,7 @@ locals {
 
 
 data "azapi_resource_list" "cognitive_accounts" {
+
   type                   = "Microsoft.CognitiveServices/accounts@2024-10-01"
   parent_id              = "/subscriptions/${var.cosmotech_asset_agentic_app_foundry_subscription_id}"
   response_export_values = ["value"]

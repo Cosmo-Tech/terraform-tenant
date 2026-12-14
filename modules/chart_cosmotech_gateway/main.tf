@@ -33,7 +33,7 @@ locals {
   run_api_enabled           = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
   modeling_api_enabled      = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
   asset_data_layer_enabled  = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
-  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app")
+  asset_agentic_app_enabled = var.mcp_enabled
   babylon_api_enabled       = contains(var.tenant_recipe_modules, "chart_cosmotech_babylon_api")
   # business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
 

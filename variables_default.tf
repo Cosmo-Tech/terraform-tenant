@@ -100,13 +100,13 @@ variable "cosmotech_asset_agentic_app_image_tag" { default = "0.3.1" }
 variable "cosmotech_asset_agentic_app_storage_size" { default = 8 }
 variable "cosmotech_asset_agentic_app_route_suffix" { default = "asset-agent" }
 
-
-variable "cosmotech_asset_agentic_app_foundry_agent_name" { default = "changeme" }
-variable "cosmotech_asset_agentic_app_foundry_project_name" { default = "csm-llm-agentic-asset" }
-variable "cosmotech_asset_agentic_app_foundry_name" { default = "csm-llm-copilot-fc" }
+variable "cosmotech_asset_agentic_app_foundry_enabled" { default = false }
 variable "cosmotech_asset_agentic_app_foundry_subscription_id" { default = "changeme" }
 variable "cosmotech_asset_agentic_app_foundry_entra_tenant_id" { default = "changeme" }
 variable "cosmotech_asset_agentic_app_foundry_entra_client_id" { default = "changeme" }
+variable "cosmotech_asset_agentic_app_foundry_name" { default = "csm-llm-copilot-fc" }
+variable "cosmotech_asset_agentic_app_foundry_project_name" { default = "csm-llm-agentic-asset" }
+variable "cosmotech_asset_agentic_app_foundry_agent_name" { default = "changeme" }
 
 
 ## Cosmo Tech Asset Investment Planning API

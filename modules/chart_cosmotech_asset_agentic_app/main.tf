@@ -17,7 +17,7 @@ locals {
     COSMOTECH_ASSET_DATA_LAYER_ROUTE_SUFFIX  = var.cosmotech_asset_data_layer_route_suffix
     COSMOTECH_BUSINESS_WEBAPP_ROUTE_SUFFIX   = var.cosmotech_business_webapp_route_suffix
     INGRESS_ENABLED                          = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
-    AGENTIC_SECRET                           = kubernetes_secret.asset_agent.metadata[0].name
+    AGENT_SECRET                             = kubernetes_secret.asset_agent.metadata[0].name
   }
 
   url_suffix = "/${var.namespace}/${var.cosmotech_asset_agentic_app_route_suffix}"
@@ -84,7 +84,7 @@ resource "kubernetes_secret" "asset_agent" {
   }
 
   data = {
-    AZURE_OPENAI_API_KEY = data.azapi_resource_action.foundry_keys.output.key1
+    AZURE_OPENAI_API_KEY = var.cosmotech_asset_agentic_app_foundry_enabled ? data.azapi_resource_action.foundry_keys.output.key1 : null
     # KEYCLOAK_CLIENT_SECRET = "changeme"
   }
 
