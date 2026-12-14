@@ -35,6 +35,6 @@ output "s3_cosmotech_api_bucket" {
 }
 
 output "service_address" {
-  value = "${s3_host}:${local.s3_port}"
+  value = "${local.s3_host}:${local.s3_port}"
 }
 
