@@ -68,7 +68,7 @@ locals {
       filters = [
         "SetRequestHostHeader=${var.seaweedfs_service_address}",
         "RemoveRequestHeader=Authorization",
-        "RewritePath=^/(${var.namespace}/)?${var.seaweedfs_service_route_suffix}/(?<segment>.*), /${var.seaweedfs_service_output_bucket_name}/${segment}",
+        "RewritePath=^/(${var.namespace}/)?${var.seaweedfs_service_route_suffix}/(?<segment>.*), /${var.seaweedfs_service_output_bucket_name}/$\\{segment}",
       ]
     },
   ] : []
