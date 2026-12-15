@@ -1,6 +1,6 @@
 ## Keycloak client for the Cosmo Tech Business Webapp (only created when webapp_name is set)
 locals {
-  cosmotech_webapp_base_url = var.webapp_name != null ? "https://${var.cluster_domain}/${var.namespace}/${var.webapp_name}" : null
+  cosmotech_webapp_base_url = var.webapp_name != null ? "https://${var.cluster_domain}/${var.namespace}/webapp" : null
 }
 
 

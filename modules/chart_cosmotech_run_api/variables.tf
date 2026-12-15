@@ -1,3 +1,7 @@
+variable "base_url" {
+  type = string
+}
+
 variable "namespace" {
   type = string
 }
@@ -94,6 +98,14 @@ variable "keycloak_api_client_id" {
   type = string
 }
 
+variable "s3_presigned_url_ttl_minutes" {
+  type = string
+}
+
+variable "s3_presigned_url_suffix" {
+  type = string
+}
+
 variable "keycloak_api_client_secret" {
   type = string
 }
@@ -111,10 +123,6 @@ variable "cluster_domain" {
 }
 
 variable "mcp_enabled" {
-  type = bool
-}
-
-variable "mcp_dashboard_enabled" {
   type = bool
 }
 
@@ -147,4 +155,8 @@ variable "api_security_debug" {
 
 variable "tenant_recipe_modules" {
   type = list(string)
+}
+
+variable "cosmotech_run_api_route_suffix" {
+  type = string
 }

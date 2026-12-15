@@ -2,12 +2,11 @@ api:
   security:
     debug: ${API_SECURITY_DEBUG}
   servletContextPath: /
-  version: ${URL_SUFFIX}
+  version: ${VERSION}
   multiTenant: true
   serviceMonitor:
-    name: "${NAME}-${NAMESPACE}"
     enabled: true
-    namespace: ${NAMESPACE_MONITORING}
+    name: ${NAME}
   tlsTruststore:
     enabled: false
   compression:
@@ -26,11 +25,12 @@ config:
     platform:
       namespace: ${NAMESPACE}
       api:
+        base-url: ${BASE_URL}
         mcp:
-          dashboard-enabled: ${MCP_DASHBOARD_ENABLED}
           enabled: ${MCP_ENABLED}
-          paths-to-exclude: ${MCP_PATHS_TO_EXCLUDE}
+          dashboard-enabled: ${MCP_ENABLED}
           required-approval: ${MCP_REQUIRED_APPROVAL}
+          paths-to-exclude: ${MCP_PATHS_TO_EXCLUDE}
       authorization:
         allowed-tenants: ${NAMESPACE}
       containerRegistry:
@@ -63,8 +63,11 @@ config:
       s3:
         endpointUrl: ${S3_ENDPOINT}
         bucketName: ${S3_BUCKET}
+        outputsBucketName: ${S3_BUCKET}
         accessKeyId: ${S3_USERNAME}
         secretAccessKey: ${S3_PASSWORD}
+        presignedUrlTtlMinutes: ${S3_PRESIGNED_URL_TTL_MINUTES}
+        presignedUrlSuffix: /${S3_PRESIGNED_URL_SUFFIX}
       databases:
         resources:
           host: redis-master.${NAMESPACE}.svc.cluster.local

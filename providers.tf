@@ -38,6 +38,14 @@ terraform {
       source  = "hashicorp/azuread"
       version = "= 3.8.0"
     }
+    http = {
+      source  = "hashicorp/http"
+      version = "= 3.6.3"
+    }
+    azapi = {
+      source  = "Azure/azapi"
+      version = "= 2.14.0"
+    }
   }
 }
 
@@ -112,4 +120,11 @@ provider "postgresql" {
   sslmode         = "require"
   superuser       = false
   connect_timeout = 15
+}
+
+
+# Azure Foundry
+provider "azapi" {
+  subscription_id = var.cosmotech_asset_agentic_app_foundry_subscription_id
+  tenant_id       = var.cosmotech_asset_agentic_app_foundry_entra_tenant_id
 }

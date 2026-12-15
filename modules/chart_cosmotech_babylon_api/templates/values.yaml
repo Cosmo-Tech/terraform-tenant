@@ -1,0 +1,18 @@
+image:
+  repository: ${REGISTRY}/${COSMOTECH_BABYLON_API_IMAGE_NAME}
+  tag: ${COSMOTECH_BABYLON_API_IMAGE_TAG}
+  pullPolicy: IfNotPresent
+  pullSecret: ${REGISTRY_AUTH_SECRET}
+
+allowedGitHosts: "${ALLOWED_GIT_HOSTS}"
+
+worker:
+  secretName: "${WORKER_SECRET_NAME}"
+
+nodeSelector:
+  cosmotech.com/tier: services
+
+tolerations:
+  - key: vendor
+    value: cosmotech
+    effect: NoSchedule

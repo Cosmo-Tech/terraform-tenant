@@ -13,15 +13,15 @@ terraform {
 locals {
   chart_values_file = templatefile("${path.module}/templates/values.yaml", local.chart_values)
   chart_values = {
+    BASE_URL                            = var.base_url
     NAMESPACE                           = var.namespace
     REGISTRY                            = var.registry
     REGISTRY_AUTH_SECRET                = var.registry_auth_secret
     COSMOTECH_RUN_API_IMAGE_NAME        = var.cosmotech_run_api_image_name
     COSMOTECH_RUN_API_IMAGE_TAG         = var.cosmotech_run_api_image_tag
     NAME                                = var.chart_release
-    URL_SUFFIX                          = local.cosmotech_run_api_url_suffix
+    VERSION                             = var.cosmotech_run_api_route_suffix
     CLUSTER_DOMAIN                      = var.cluster_domain
-    NAMESPACE_MONITORING                = "monitoring"
     KEYCLOAK_API_CLIENT_ID              = var.keycloak_api_client_id
     KEYCLOAK_API_CLIENT_SECRET          = var.keycloak_api_client_secret
     KEYCLOAK_ADMIN_CLIENT_ID            = var.keycloak_admin_client_id
@@ -32,6 +32,8 @@ locals {
     S3_BUCKET                           = var.s3_bucket
     S3_USERNAME                         = data.kubernetes_secret.s3.data[var.s3_secret_key_username]
     S3_PASSWORD                         = data.kubernetes_secret.s3.data[var.s3_secret_key_password]
+    S3_PRESIGNED_URL_TTL_MINUTES        = var.s3_presigned_url_ttl_minutes
+    S3_PRESIGNED_URL_SUFFIX             = var.s3_presigned_url_suffix
     DB_HOST                             = var.database_host
     DB_NAME                             = var.database_name
     DB_ADMIN_USERNAME                   = local.database_admin_username
@@ -44,7 +46,6 @@ locals {
     SIMU_REGISTRY_USERNAME              = data.kubernetes_secret.registry.data["username"]
     SIMU_REGISTRY_PASSWORD              = data.kubernetes_secret.registry.data["password"]
     MCP_ENABLED                         = var.mcp_enabled
-    MCP_DASHBOARD_ENABLED               = var.mcp_dashboard_enabled
     MCP_PATHS_TO_EXCLUDE                = var.mcp_paths_to_exclude
     MCP_REQUIRED_APPROVAL               = var.mcp_required_approval
     API_COMPRESSION_RESPONSE_ENABLED    = var.api_compression_response_enabled
@@ -53,9 +54,8 @@ locals {
     API_SECURITY_DEBUG                  = var.api_security_debug
     INGRESS_ENABLED                     = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
   }
-  chart_release_name = "${var.chart_release}-${var.namespace}"
 
-  cosmotech_run_api_url_suffix = "api"
+  url_suffix = "/${var.namespace}/${var.cosmotech_run_api_route_suffix}"
 
   database_role_prefix         = replace(var.namespace, "-", "_")
   raw_database_admin_username  = "cosmotech_api_admin"
@@ -133,7 +133,7 @@ resource "kubernetes_secret" "api_cert" {
 
 resource "helm_release" "cosmotech_run_api" {
   namespace  = var.namespace
-  name       = local.chart_release_name
+  name       = var.chart_release
   repository = var.chart_repository
   chart      = var.chart_name
   version    = var.chart_tag
@@ -226,7 +226,7 @@ data "kubernetes_resources" "services" {
   api_version    = "v1"
   kind           = "Service"
   namespace      = var.namespace
-  label_selector = "app.kubernetes.io/instance=${local.chart_release_name}"
+  label_selector = "app.kubernetes.io/instance=${var.chart_release}"
 
   depends_on = [
     helm_release.cosmotech_run_api,
