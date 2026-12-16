@@ -1,4 +1,5 @@
 master:
+  resourcesPreset: medium
   persistence:
     existingClaim: ${PERSISTENCE_MASTER_PVC}
     size: ${PERSISTENCE_MASTER_SIZE}
