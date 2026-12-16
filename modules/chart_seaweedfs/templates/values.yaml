@@ -101,6 +101,7 @@ extraDeploy:
                   %{~ endfor ~}
 
 volume:
+  resourcesPreset: medium
   dataVolumes:
   # - name: data-0
   #   mountPath: /data-0
