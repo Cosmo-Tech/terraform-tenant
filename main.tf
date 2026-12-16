@@ -586,13 +586,13 @@ module "chart_cosmotech_business_webapp" {
 
   image_name_functions = (
     var.tenant_type == "run" ? var.cosmotech_business_webapp_generic_image_name_functions :
-    var.tenant_type == "asset" ? var.cosmotech_business_webapp_asset_image_name_functions :
+    var.tenant_type == "asset" ? null :
     var.cosmotech_business_webapp_generic_image_name_functions
   )
 
   image_tag_functions = (
     var.tenant_type == "run" ? var.cosmotech_business_webapp_generic_image_tag_functions :
-    var.tenant_type == "asset" ? var.cosmotech_business_webapp_asset_image_tag_functions :
+    var.tenant_type == "asset" ? null :
     var.cosmotech_business_webapp_generic_image_tag_functions
   )
 
