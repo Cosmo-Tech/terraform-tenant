@@ -62,6 +62,7 @@ locals {
     IMAGE_NAME_FUNCTIONS = "${var.image_prefix_product}${var.image_name_functions}"
     IMAGE_TAG_FUNCTIONS  = var.image_tag_functions
     INGRESS_ENABLED      = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
+    FUNCTIONS_ENABLED    = !contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
   }
 }
 

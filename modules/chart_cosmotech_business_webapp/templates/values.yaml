@@ -64,6 +64,7 @@ webapp:
         effect: NoSchedule
 
   functions:
+    enabled: ${FUNCTIONS_ENABLED}
     image:
       repository: ${REGISTRY}/${IMAGE_NAME_FUNCTIONS}
       tag: ${IMAGE_TAG_FUNCTIONS}
