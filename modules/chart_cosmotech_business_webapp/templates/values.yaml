@@ -66,7 +66,7 @@ webapp:
   functions:
     enabled: ${FUNCTIONS_ENABLED}
     image:
-      repository: ${REGISTRY}/${IMAGE_NAME_FUNCTIONS}
+      repository: ${IMAGE_NAME_FUNCTIONS}
       tag: ${IMAGE_TAG_FUNCTIONS}
       pullPolicy: IfNotPresent
       pullSecret: ${REGISTRY_AUTH_SECRET}

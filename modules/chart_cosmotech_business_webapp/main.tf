@@ -59,7 +59,7 @@ locals {
     REGISTRY_AUTH_SECRET = var.registry_auth_secret
     IMAGE_NAME_SERVER    = "${var.image_prefix_product}${var.image_name_server}"
     IMAGE_TAG_SERVER     = var.image_tag_server
-    IMAGE_NAME_FUNCTIONS = var.image_name_functions != null ? "${var.image_prefix_product}${var.image_name_functions}" : ""
+    IMAGE_NAME_FUNCTIONS = var.image_name_functions != null ? "${var.registry}/${var.image_prefix_product}${var.image_name_functions}" : ""
     IMAGE_TAG_FUNCTIONS  = var.image_tag_functions != null ? var.image_tag_functions : ""
     INGRESS_ENABLED      = !contains(var.tenant_recipe_modules, "chart_cosmotech_gateway")
     FUNCTIONS_ENABLED    = !contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
