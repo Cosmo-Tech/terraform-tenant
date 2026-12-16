@@ -56,7 +56,8 @@ variable "image_tag_server" {
 }
 
 variable "image_name_functions" {
-  type = string
+  description = "Null when functions are not deployed (e.g. asset tenants)"
+  type        = string
 }
 
 variable "image_tag_functions" {
