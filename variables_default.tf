@@ -65,9 +65,9 @@ variable "s3_presigned_url_suffix" { default = "files" }
 
 ## Cosmo Tech Modeling API
 variable "cosmotech_modeling_api_chart_name" { default = "cosmotech-modeling-api" }
-variable "cosmotech_modeling_api_chart_tag" { default = "0.8.0" }
+variable "cosmotech_modeling_api_chart_tag" { default = "0.9.0" }
 variable "cosmotech_modeling_api_image_name" { default = "cosmotech-modeling-api" }
-variable "cosmotech_modeling_api_image_tag" { default = "12.4.0" }
+variable "cosmotech_modeling_api_image_tag" { default = "12.5.0" }
 variable "cosmotech_modeling_api_storage_size" { default = 8 }
 variable "cosmotech_modeling_api_route_suffix" { default = "mod-api" }
 
