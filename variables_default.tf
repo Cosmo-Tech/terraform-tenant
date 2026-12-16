@@ -130,7 +130,7 @@ variable "cosmotech_asset_investment_planning_webapp_image_tag" { default = "1.0
 variable "cosmotech_business_webapp_name" { default = "cosmotech-business-webapp" }
 variable "cosmotech_business_webapp_route_suffix" { default = "webapp" }
 variable "cosmotech_business_webapp_chart_name" { default = "cosmotech-business-webapp" }
-variable "cosmotech_business_webapp_chart_tag" { default = "0.4.0" }
+variable "cosmotech_business_webapp_chart_tag" { default = "0.5.0" }
 # variable "cosmotech_business_webapp_organization_id" { default = "" }
 variable "cosmotech_business_webapp_extra_global_configuration" { default = {} }
 
@@ -144,8 +144,6 @@ variable "powerbi_app_deploy" { default = false } ## Azure only
 ## Webapp Asset
 variable "cosmotech_business_webapp_asset_image_name_server" { default = "cosmotech-asset-data-layer-webapp" }
 variable "cosmotech_business_webapp_asset_image_tag_server" { default = "v1.0.0" }
-variable "cosmotech_business_webapp_asset_image_name_functions" { default = "cosmotech-asset-data-layer-functions" }
-variable "cosmotech_business_webapp_asset_image_tag_functions" { default = "v1.0.0" }
 
 
 
