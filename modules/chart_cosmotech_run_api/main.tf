@@ -14,6 +14,7 @@ locals {
   chart_values_file = templatefile("${path.module}/templates/values.yaml", local.chart_values)
   chart_values = {
     BASE_URL                            = var.base_url
+    BASE_PATH                           = "/${var.cosmotech_run_api_route_suffix}"
     NAMESPACE                           = var.namespace
     REGISTRY                            = var.registry
     REGISTRY_AUTH_SECRET                = var.registry_auth_secret
