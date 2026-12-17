@@ -1,7 +1,6 @@
 api:
   security:
     debug: ${API_SECURITY_DEBUG}
-  servletContextPath: /
   version: ${VERSION}
   multiTenant: true
   serviceMonitor:
@@ -26,6 +25,7 @@ config:
       namespace: ${NAMESPACE}
       api:
         base-url: ${BASE_URL}
+        base-path: ${BASE_PATH}
         mcp:
           enabled: ${MCP_ENABLED}
           dashboard-enabled: ${MCP_ENABLED}
