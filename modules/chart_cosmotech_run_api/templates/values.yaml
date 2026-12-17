@@ -1,7 +1,7 @@
 api:
   security:
     debug: ${API_SECURITY_DEBUG}
-  version: ${VERSION}
+  version: ${COSMOTECH_RUN_API_IMAGE_TAG}
   multiTenant: true
   serviceMonitor:
     enabled: true
