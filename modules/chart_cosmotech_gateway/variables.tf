@@ -108,6 +108,10 @@ variable "cosmotech_asset_agentic_app_route_suffix" {
   type = string
 }
 
+variable "mcp_enabled" {
+  type = bool
+}
+
 # variable "cosmotech_business_webapp_service_address" {
 #   type = string
 # }
