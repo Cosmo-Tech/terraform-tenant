@@ -47,6 +47,7 @@ locals {
       id         = "cosmotech-run-api"
       uri        = "http://${local.cosmotech_run_api_service_host}"
       predicates = ["Path=/${var.cosmotech_run_api_route_suffix}/**"]
+      filters    = []
     },
     {
       id         = "cosmotech-run-api-openapi"
