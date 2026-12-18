@@ -14,13 +14,13 @@ locals {
   chart_values_file = templatefile("${path.module}/templates/values.yaml", local.chart_values)
   chart_values = {
     BASE_URL                            = var.base_url
+    BASE_PATH                           = "/${var.cosmotech_run_api_route_suffix}"
     NAMESPACE                           = var.namespace
     REGISTRY                            = var.registry
     REGISTRY_AUTH_SECRET                = var.registry_auth_secret
     COSMOTECH_RUN_API_IMAGE_NAME        = var.cosmotech_run_api_image_name
     COSMOTECH_RUN_API_IMAGE_TAG         = var.cosmotech_run_api_image_tag
     NAME                                = var.chart_release
-    VERSION                             = var.cosmotech_run_api_route_suffix
     CLUSTER_DOMAIN                      = var.cluster_domain
     KEYCLOAK_API_CLIENT_ID              = var.keycloak_api_client_id
     KEYCLOAK_API_CLIENT_SECRET          = var.keycloak_api_client_secret
