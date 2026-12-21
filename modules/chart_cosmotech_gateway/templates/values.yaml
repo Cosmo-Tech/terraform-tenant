@@ -3,6 +3,9 @@ config:
     platform:
       gateway:
         contextPath: /${NAMESPACE}
+        error:
+          # Destination of the back link on error pages (absolute URL or root-relative path).
+          back-url: ${ERROR_PAGE_BACK_URL}
         identityProvider:
           serverBaseUrl: https://${CLUSTER_DOMAIN}/keycloak
           identity:

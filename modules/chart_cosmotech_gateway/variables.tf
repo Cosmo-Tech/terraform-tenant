@@ -108,6 +108,10 @@ variable "cosmotech_asset_agentic_app_route_suffix" {
   type = string
 }
 
+variable "webapp_url_suffix" {
+  type = string
+}
+
 # variable "cosmotech_business_webapp_service_address" {
 #   type = string
 # }

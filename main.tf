@@ -257,7 +257,6 @@ module "chart_cosmotech_gateway" {
 
   tenant_recipe_modules = local.tenant_recipe_modules
 
-
   cosmotech_run_api_service_address = try(one(module.chart_cosmotech_run_api[*].service_address), null)
   cosmotech_run_api_route_suffix    = var.cosmotech_run_api_route_suffix
 
@@ -273,8 +272,7 @@ module "chart_cosmotech_gateway" {
   cosmotech_babylon_api_service_address = try(one(module.chart_cosmotech_babylon_api[*].service_address), null)
   cosmotech_babylon_api_route_suffix    = var.cosmotech_babylon_api_route_suffix
 
-  # cosmotech_business_webapp_service_address = try(one(module.chart_cosmotech_business_webapp[*].service_address), null)
-  # cosmotech_business_webapp_route_suffix    = var.cosmotech_business_webapp_route_suffix
+  webapp_url_suffix = "/${local.tenant_namespace}/${var.cosmotech_business_webapp_route_suffix}"
 
   seaweedfs_service_address            = try(one(module.chart_seaweedfs[*].service_address), null)
   seaweedfs_service_route_suffix       = var.s3_presigned_url_suffix
