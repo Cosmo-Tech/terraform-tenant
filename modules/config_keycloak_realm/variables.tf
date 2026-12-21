@@ -11,6 +11,11 @@ variable "cosmotech_run_api_route_suffix" {
   type        = string
 }
 
+variable "cosmotech_modeling_api_route_suffix" {
+  description = "Gateway path segment under which the Modeling API is exposed"
+  type        = string
+}
+
 variable "tenant_recipe_modules" {
   type = list(string)
 }

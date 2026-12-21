@@ -40,6 +40,11 @@ resource "keycloak_openid_client_service_account_realm_role" "cosmotech_babylon_
   role                    = keycloak_role.platform_admin.name
 }
 
+resource "keycloak_openid_client_service_account_realm_role" "cosmotech_babylon_service_account_modelingapi_admin_role" {
+  realm_id                = keycloak_realm.realm.id
+  service_account_user_id = keycloak_openid_client.cosmotech_babylon.service_account_user_id
+  role                    = keycloak_role.cosmotech_modelingapi_admin.name
+}
 
 data "kubernetes_secret" "superset" {
   metadata {
@@ -64,7 +69,7 @@ resource "kubernetes_secret" "babylon" {
 
   data = {
     "api_url" : "${keycloak_openid_client.cosmotech_babylon.root_url}/${var.namespace}/${local.babylon_run_api_suffix}",
-    "modeling_api_pf" : "services/cosmotech-modeling-api", # pf = port-forward
+    "modeling_api_url" : "${keycloak_openid_client.cosmotech_babylon.root_url}/${var.namespace}/${var.cosmotech_modeling_api_route_suffix}",
     "keycloak_token_url" : "${keycloak_openid_client.cosmotech_babylon.root_url}/keycloak/realms/${var.namespace}/protocol/openid-connect/token",
     "keycloak_client_id" : keycloak_openid_client.cosmotech_babylon.client_id,
     "keycloak_client_secret" : keycloak_openid_client.cosmotech_babylon.client_secret,

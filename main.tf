@@ -75,10 +75,11 @@ module "config_keycloak_realm" {
   count  = contains(local.tenant_recipe_modules, "config_keycloak_realm") ? 1 : 0
   source = "./modules/config_keycloak_realm"
 
-  namespace                      = local.tenant_namespace
-  cluster_domain                 = local.cluster_domain
-  cosmotech_run_api_route_suffix = var.cosmotech_run_api_route_suffix
-  tenant_recipe_modules          = local.tenant_recipe_modules
+  namespace                           = local.tenant_namespace
+  cluster_domain                      = local.cluster_domain
+  cosmotech_run_api_route_suffix      = var.cosmotech_run_api_route_suffix
+  cosmotech_modeling_api_route_suffix = var.cosmotech_modeling_api_route_suffix
+  tenant_recipe_modules               = local.tenant_recipe_modules
 
   # Webapp Keycloak client only when the recipe deploys the business webapp
   webapp_name = contains(local.tenant_recipe_modules, "chart_cosmotech_business_webapp") ? var.cosmotech_business_webapp_name : null

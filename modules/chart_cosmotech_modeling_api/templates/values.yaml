@@ -21,6 +21,8 @@ extraEnv:
 config:
   csm:
     modelingApi:
+      auth:
+        openidIssuer: https://${CLUSTER_DOMAIN}/keycloak/realms/${NAMESPACE}
       simulatorRegistry:
         host: "${CLUSTER_DOMAIN}"
         defaultPrefix: "${NAMESPACE}"
