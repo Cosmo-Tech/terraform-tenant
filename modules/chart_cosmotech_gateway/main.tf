@@ -3,6 +3,7 @@ locals {
   chart_values = {
     NAMESPACE                             = var.namespace
     ERROR_PAGE_BACK_URL                   = var.webapp_url_suffix != null ? var.webapp_url_suffix : "/"
+    ADDITIONAL_PUBLIC_ENDPOINTS           = var.additional_public_endpoints
     REGISTRY                              = var.registry
     REGISTRY_AUTH_SECRET                  = var.registry_auth_secret
     COSMOTECH_GATEWAY_IMAGE_NAME          = var.cosmotech_gateway_image_name

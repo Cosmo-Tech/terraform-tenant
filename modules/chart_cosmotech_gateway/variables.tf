@@ -112,6 +112,11 @@ variable "webapp_url_suffix" {
   type = string
 }
 
+variable "additional_public_endpoints" {
+  description = "Additional gateway paths allowing anonymous GET requests"
+  type        = list(string)
+}
+
 # variable "cosmotech_business_webapp_service_address" {
 #   type = string
 # }

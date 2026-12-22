@@ -274,6 +274,8 @@ module "chart_cosmotech_gateway" {
 
   webapp_url_suffix = "/${local.tenant_namespace}/${var.cosmotech_business_webapp_route_suffix}"
 
+  additional_public_endpoints = var.additional_public_endpoints
+
   seaweedfs_service_address            = try(one(module.chart_seaweedfs[*].service_address), null)
   seaweedfs_service_route_suffix       = var.s3_presigned_url_suffix
   seaweedfs_service_output_bucket_name = try(one(module.chart_seaweedfs[*].s3_cosmotech_api_bucket), null)

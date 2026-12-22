@@ -2,6 +2,9 @@ config:
   csm:
     platform:
       gateway:
+        # Additional paths allowing anonymous GET requests.
+        additional-public-endpoints:
+          ${indent(10, trimspace(yamlencode(ADDITIONAL_PUBLIC_ENDPOINTS)))}
         contextPath: /${NAMESPACE}
         error:
           # Destination of the back link on error pages (absolute URL or root-relative path).

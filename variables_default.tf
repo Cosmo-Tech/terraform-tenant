@@ -44,6 +44,18 @@ variable "cosmotech_gateway_chart_name" { default = "cosmotech-gateway" }
 variable "cosmotech_gateway_chart_tag" { default = "0.1.0" }
 variable "cosmotech_gateway_image_name" { default = "cosmotech-gateway" }
 variable "cosmotech_gateway_image_tag" { default = "0.1.0" }
+variable "additional_public_endpoints" {
+  description = "Additional gateway paths allowing anonymous GET requests"
+  type        = list(string)
+  default = [
+    "/run-api/.well-known/oauth-protected-resource",
+    "/run-api/about",
+    "/mod-api/about",
+    "/mod-api/",
+    "/mod-api/openapi.yaml",
+    "/babylon-api/about",
+  ]
+}
 
 
 ## Cosmo Tech Running API (Formerly "Cosmo Tech API")
