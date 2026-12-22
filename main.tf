@@ -33,15 +33,6 @@ locals {
       pvc_name   = "pvc-${local.tenant_namespace}-redis-master"
       create_pvc = true
     }
-    cosmotech-asset-data-layer = {
-      module = "chart_cosmotech_asset_data_layer"
-      size   = var.cosmotech_asset_data_layer_storage_size
-      # main_name  = "${var.cluster_name}-${local.tenant_namespace}-cosmotech-asset-data-layer"
-      # pvc_name   = "pvc-${var.cluster_name}-${local.tenant_namespace}-cosmotech-asset-data-layer"
-      main_name  = "${var.cluster_name}-${local.tenant_namespace}-csm-adl"
-      pvc_name   = "pvc-${var.cluster_name}-${local.tenant_namespace}-csm-adl"
-      create_pvc = true
-    }
     cosmotech-asset-agentic-app = {
       module     = "chart_cosmotech_asset_agentic_app"
       size       = var.cosmotech_asset_agentic_app_storage_size
@@ -462,10 +453,6 @@ module "chart_cosmotech_asset_data_layer" {
 
   cosmotech_asset_data_layer_image_name = "${var.image_prefix_product}${var.cosmotech_asset_data_layer_image_name}"
   cosmotech_asset_data_layer_image_tag  = var.cosmotech_asset_data_layer_image_tag
-
-  persistence_size  = local.persistences.cosmotech-asset-data-layer["size"]
-  persistence_pvc   = local.persistences.cosmotech-asset-data-layer["pvc_name"]
-  pvc_storage_class = local.storage_class_name
 
   # Reuse the same database from cosmotech-run-api
   use_external_postgresql        = var.use_external_postgresql

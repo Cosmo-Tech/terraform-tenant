@@ -102,18 +102,6 @@ variable "keycloak_client_id" {
   type = string
 }
 
-variable "persistence_size" {
-  type = string
-}
-
-variable "persistence_pvc" {
-  type = string
-}
-
-variable "pvc_storage_class" {
-  type = string
-}
-
 variable "cosmotech_run_api_service_address" {
   type = string
 }
