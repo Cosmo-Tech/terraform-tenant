@@ -96,7 +96,7 @@ variable "cosmotech_asset_data_layer_route_suffix" { default = "asset-api" }
 
 ## Cosmo Tech Asset Agentic App
 variable "cosmotech_asset_agentic_app_chart_name" { default = "cosmotech-asset-agentic-app" }
-variable "cosmotech_asset_agentic_app_chart_tag" { default = "0.2.0" }
+variable "cosmotech_asset_agentic_app_chart_tag" { default = "0.3.0" }
 variable "cosmotech_asset_agentic_app_image_name" { default = "cosmotech-asset-agentic-app" }
 variable "cosmotech_asset_agentic_app_image_tag" { default = "0.3.1" }
 variable "cosmotech_asset_agentic_app_storage_size" { default = 8 }

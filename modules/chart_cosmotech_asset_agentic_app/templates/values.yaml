@@ -47,3 +47,12 @@ secrets:
   existingSecret: ${AGENT_SECRET}
   azureOpenaiApiKeyKey: AZURE_OPENAI_API_KEY
   keycloakClientSecretKey: KEYCLOAK_CLIENT_SECRET
+
+nodeSelector:
+  cosmotech.com/tier: services
+
+tolerations:
+  - effect: NoSchedule
+    key: vendor
+    operator: Equal
+    value: cosmotech
