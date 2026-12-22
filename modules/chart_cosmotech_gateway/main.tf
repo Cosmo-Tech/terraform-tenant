@@ -1,16 +1,19 @@
 locals {
   chart_values_file = templatefile("${path.module}/templates/values.yaml", local.chart_values)
   chart_values = {
-    NAMESPACE                    = var.namespace
-    REGISTRY                     = var.registry
-    REGISTRY_AUTH_SECRET         = var.registry_auth_secret
-    COSMOTECH_GATEWAY_IMAGE_NAME = var.cosmotech_gateway_image_name
-    COSMOTECH_GATEWAY_IMAGE_TAG  = var.cosmotech_gateway_image_tag
-    CLUSTER_DOMAIN               = var.cluster_domain
-    KEYCLOAK_GATEWAY_CLIENT_ID   = var.keycloak_gateway_client_id
-    GATEWAY_ROUTES               = local.gateway_routes
-    GATEWAY_OPENAPI_SERVER_URLS  = local.gateway_openapi_server_urls
-    GATEWAY_SWAGGER_URLS         = local.gateway_swagger_urls
+    NAMESPACE                             = var.namespace
+    ERROR_PAGE_BACK_URL                   = var.webapp_url_suffix != null ? var.webapp_url_suffix : "/"
+    ADDITIONAL_PUBLIC_ENDPOINTS           = var.additional_public_endpoints
+    REGISTRY                              = var.registry
+    REGISTRY_AUTH_SECRET                  = var.registry_auth_secret
+    COSMOTECH_GATEWAY_IMAGE_NAME          = var.cosmotech_gateway_image_name
+    COSMOTECH_GATEWAY_IMAGE_TAG           = var.cosmotech_gateway_image_tag
+    CLUSTER_DOMAIN                        = var.cluster_domain
+    KEYCLOAK_GATEWAY_CLIENT_ID            = var.keycloak_gateway_client_id
+    GATEWAY_ROUTES                        = local.gateway_routes
+    GATEWAY_OPENAPI_SERVER_URLS           = local.gateway_openapi_server_urls
+    GATEWAY_SWAGGER_URLS                  = local.gateway_swagger_urls
+    GATEWAY_RESOURCE_METADATA_DEFINITIONS = local.resource_metadata_definitions
   }
 
   # Cosmo Tech Run API
@@ -33,7 +36,7 @@ locals {
   run_api_enabled           = contains(var.tenant_recipe_modules, "chart_cosmotech_run_api")
   modeling_api_enabled      = contains(var.tenant_recipe_modules, "chart_cosmotech_modeling_api")
   asset_data_layer_enabled  = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_data_layer")
-  asset_agentic_app_enabled = var.mcp_enabled
+  asset_agentic_app_enabled = contains(var.tenant_recipe_modules, "chart_cosmotech_asset_agentic_app") && var.mcp_enabled
   babylon_api_enabled       = contains(var.tenant_recipe_modules, "chart_cosmotech_babylon_api")
   # business_webapp_enabled   = contains(var.tenant_recipe_modules, "chart_cosmotech_business_webapp")
 
@@ -46,7 +49,7 @@ locals {
       id         = "cosmotech-run-api"
       uri        = "http://${local.cosmotech_run_api_service_host}"
       predicates = ["Path=/${var.cosmotech_run_api_route_suffix}/**"]
-      filters    = ["RewritePath=^/${var.namespace}/${var.cosmotech_run_api_route_suffix}/(?<segment>.*), ${local.cosmotech_run_api_service_path}/$\\{segment}"]
+      filters    = []
     },
     {
       id         = "cosmotech-run-api-openapi"
@@ -140,6 +143,10 @@ locals {
       filters    = ["RewritePath=^/${var.namespace}/openapi/cosmotech-asset-agentic-app$, ${local.cosmotech_asset_agentic_app_service_path}/openapi.json"]
     },
   ] : []
+
+  resource_metadata_definitions = var.mcp_enabled ? tomap({
+    "[/${var.cosmotech_run_api_route_suffix}/mcp]" = "https://${var.cluster_domain}/${var.namespace}/${var.cosmotech_run_api_route_suffix}/.well-known/oauth-protected-resource"
+  }) : tomap({})
 
 
   # # Cosmo Tech Business Webapp /tenant-<name>/webapp

@@ -2,7 +2,13 @@ config:
   csm:
     platform:
       gateway:
+        # Additional paths allowing anonymous GET requests.
+        additional-public-endpoints:
+          ${indent(10, trimspace(yamlencode(ADDITIONAL_PUBLIC_ENDPOINTS)))}
         contextPath: /${NAMESPACE}
+        error:
+          # Destination of the back link on error pages (absolute URL or root-relative path).
+          back-url: ${ERROR_PAGE_BACK_URL}
         identityProvider:
           serverBaseUrl: https://${CLUSTER_DOMAIN}/keycloak
           identity:
@@ -23,6 +29,9 @@ config:
           enabled: true
           serverUrls:
             ${indent(12, trimspace(yamlencode(GATEWAY_OPENAPI_SERVER_URLS)))}
+        mcp:
+          resourceMetadataDefinitions:
+            ${indent(12, trimspace(yamlencode(GATEWAY_RESOURCE_METADATA_DEFINITIONS)))}
         configuration:
           failOnRouteDefinitionError: true
           routeFilterCacheEnabled: false
