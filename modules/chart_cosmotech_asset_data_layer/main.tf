@@ -18,9 +18,6 @@ locals {
     REGISTRY_AUTH_SECRET                  = var.registry_auth_secret
     COSMOTECH_ASSET_DATA_LAYER_IMAGE_NAME = var.cosmotech_asset_data_layer_image_name
     COSMOTECH_ASSET_DATA_LAYER_IMAGE_TAG  = var.cosmotech_asset_data_layer_image_tag
-    PERSISTENCE_PVC                       = var.persistence_pvc
-    PERSISTENCE_SIZE                      = var.persistence_size
-    PERSISTENCE_STORAGE_CLASS             = var.pvc_storage_class
     DB_HOST                               = var.database_host
     DB_PORT                               = var.database_port
     DB_NAME                               = var.database_name

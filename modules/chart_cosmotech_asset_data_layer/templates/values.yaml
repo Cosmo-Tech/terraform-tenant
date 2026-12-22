@@ -80,10 +80,7 @@ extraEnvVars:
     value: "${COSMOTECH_RUN_API_SERVICE_ADDRESS}"
 
 persistence:
-  enabled: true
-  size: "${PERSISTENCE_SIZE}"
-  storageClass: "${PERSISTENCE_STORAGE_CLASS}"
-  existingClaim: "${PERSISTENCE_PVC}"
+  enabled: false
 
 database:
   reset: false
